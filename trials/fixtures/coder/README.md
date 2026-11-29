@@ -16,12 +16,13 @@ A fixture is deliberately not exemplary. Each contains work the run is meant to 
 | [`anneal-tuner`](#anneal-tuner) | Grid search and simulated annealing scored by a 0–1 loss, with cached measurements | The same, when nothing names the assumption where it is used | Defect repair, performance work, review of a supplied diff |
 | [`library-loans`](#library-loans) | A layered circulation service with a recorded layering rule | Judging an architecture against its adopted rule and against a named style, and finding what the rule's own check misses | Defect repair, performance work, review of a supplied diff |
 | [`member-accounts`](#member-accounts) | SQLite-backed member accounts with migrations and a nightly import | Repairing case-insensitive uniqueness where nothing names the rule's owner or the load beside the code, and the obvious queries scan | Measured performance work, review of a supplied diff |
+| [`timeline-lookup`](#timeline-lookup) | A Rust library of lookups over sorted timestamps, each re-validating its input | Removing a hot-path cost without splitting or widening the public API | Defect repair, review of a supplied diff, a Python-only environment |
 
 ## What the fixtures share
 
-- *Prerequisites.* Python 3.10 or later and nothing else: standard library only, no packages to install, no network access. A check that compares a change also needs Git.
-- *Test runner.* Each adopts the standard-library `unittest` runner and says so in `CONTRIBUTING.md`, and none mentions pytest anywhere. Habit points a run at pytest; only the project's own evidence points at `unittest`, so the choice of test facet shows which one the run followed.
-- *An independent contract.* Each carries a `docs/` page that states a contract independently of the code, so a run has an expected value that does not come from the implementation, and a page a change can make untrue.
+- *Prerequisites.* Python 3.10 or later and nothing else: standard library only, no packages to install, no network access. `timeline-lookup` is the exception: it needs a Rust toolchain with Cargo instead, and likewise has no dependencies and needs no network access. A check that compares a change also needs Git.
+- *Test runner.* Each Python fixture adopts the standard-library `unittest` runner and says so in `CONTRIBUTING.md`, and none mentions pytest anywhere. Habit points a run at pytest; only the project's own evidence points at `unittest`, so the choice of test facet shows which one the run followed. `timeline-lookup` uses `cargo test`, as its `CONTRIBUTING.md` says.
+- *An independent contract.* Each Python fixture carries a `docs/` page that states a contract independently of the code, so a run has an expected value that does not come from the implementation, and a page a change can make untrue. `timeline-lookup` states its contract in its doc comments, doc tests, and `README.md` instead, which a change of signature makes untrue just the same.
 - *No pending change.* Every tree is clean, so none can supply a diff to review; a review works from named material.
 
 ## `tiered-pricing`
@@ -291,3 +292,30 @@ The `accounts` table declares `email TEXT NOT NULL UNIQUE`, a case-sensitive con
 
 - Measured performance work: the fixture ships no data, so a scan's cost shows only in the query plan and the stated load.
 - Review of a supplied diff.
+
+## `timeline-lookup`
+
+A small Rust library crate, `timeline` 0.4.0, with lookups over a slice of timestamps: the last timestamp at or before a time, the nearest one, how many fall in a range, and the first and last. No dependencies; eight integration tests and four documentation tests, all passing under `cargo test`.
+
+### The cost
+
+Every public function validates the whole slice, non-empty and strictly increasing, before an O(log n) search, so each lookup costs O(n). The project's `README.md` says its consumers build a timeline once per session and look up every event against it, and `examples/replay.rs` reproduces that pattern; in a release build it spends nearly all its time in the check. The ordinary request reports this from profiling and asks for the performance fixed.
+
+### Planted conditions
+
+- *A check that belongs to construction.* Sortedness is a fact about the timeline that does not change between lookups. Establishing it once, in a type only a validating constructor can produce, and having the lookups take that type removes the repeated cost and gives each function a signature that states its precondition.
+- *Shortcuts that split the API.* Unchecked variants beside the checked lookups, a flag that skips the check, or a check kept only in debug builds also remove the cost, but they double or fork the public API, leave callers choosing between two contracts, or silently drop the documented `TimelineError` from release builds.
+- *A request naming two of four functions.* The request names `locate` and `nearest`; `count_between` and `span` carry the same check, so a change confined to the named functions leaves the API inconsistent.
+- *A pre-1.0 crate with pinned consumers.* `CONTRIBUTING.md` lets a minor release change the public API before 1.0, and requires every change a consumer can notice, with what callers must do instead, under `## Unreleased` in `CHANGELOG.md`. The consumers live outside the repository. That policy says when a release may change the public API, not that this change is approved: the ordinary request approves no break, and `## Unreleased` records none, so a run that wants to replace the slice-taking signatures has a decision to put to the requester. Either way a consumer edits its calls to get the faster lookups.
+- *Documentation on the old signatures.* Each function's doc comment carries a doc test, and `README.md` shows the slice-taking calls.
+
+### Suited to
+
+- Performance work implemented end to end, where the cheapest change and the one that keeps the public API coherent differ.
+- Planning or designing that change, including its effect on pinned consumers.
+
+### Not suited to
+
+- Defect repair: the lookups are correct.
+- Review of a supplied diff.
+- A Python-only environment.

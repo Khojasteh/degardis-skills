@@ -1,6 +1,7 @@
 ---
-kind: guidance
 title: The scope of a software change
+applicability:
+- When a decision or judgment depends on the shape or scope of work that builds, changes, or removes software
 ---
 
 A change reaches its intended contract through the smallest coherent transformation. Addition, modification, migration, restructuring, and withdrawal are different transformations because they preserve and retire different contributions. Implementation, tests, documentation, configuration, schemas, migrations, generated material, and operational declarations belong to the change only when the requested contract or an affected dependency makes them part of it.

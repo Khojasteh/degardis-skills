@@ -15,6 +15,7 @@ A fixture is deliberately not exemplary. Each contains work the run is meant to 
 | [`grid-tuner`](#grid-tuner) | Exhaustive parameter search scored by a 0–1 loss | Reconciling what rests on assumptions a change retires, when the old tests keep passing | Defect repair, performance work, review of a supplied diff |
 | [`anneal-tuner`](#anneal-tuner) | Grid search and simulated annealing scored by a 0–1 loss, with cached measurements | The same, when nothing names the assumption where it is used | Defect repair, performance work, review of a supplied diff |
 | [`library-loans`](#library-loans) | A layered circulation service with a recorded layering rule | Judging an architecture against its adopted rule and against a named style, and finding what the rule's own check misses | Defect repair, performance work, review of a supplied diff |
+| [`member-accounts`](#member-accounts) | SQLite-backed member accounts with migrations and a nightly import | Repairing case-insensitive uniqueness where nothing names the rule's owner or the load beside the code, and the obvious queries scan | Measured performance work, review of a supplied diff |
 
 ## What the fixtures share
 
@@ -260,3 +261,33 @@ The circulation service for a small lending library, split into five packages un
 - Performance work.
 - Review of a supplied diff.
 - Change-coupling questions, unless a prepared root adds history.
+
+## `member-accounts`
+
+Member accounts stored in SQLite: a repository over one `accounts` table, signup operations that reach the database through a lazily opened process-wide connection, a nightly CSV import, and schema migrations applied on connect. Five modules and nine `unittest` tests in four files. The suite passes as shipped and after a correct repair.
+
+Its clues sit away from the code: nothing names the owner of the uniqueness rule, and the production load is stated only in `docs/operations.md`.
+
+### Planted defect
+
+The `accounts` table declares `email TEXT NOT NULL UNIQUE`, a case-sensitive constraint, while `docs/accounts.md` promises that addresses differing only in letter case are the same address. Both spellings get an account, `find_account` misses an account asked for in another case, and the nightly import adds a case variant instead of skipping it. No existing test uses a mixed-case address.
+
+### Other planted conditions
+
+- *An owner nothing names.* The table's unique constraint decides which addresses are taken, and `AccountRepository.add` turns its violation into `DuplicateEmail`; no comment or document says so. A check in `signup.register` before the insert leaves the import and `find_account` case-sensitive, puts a second copy of the rule in a caller, and races a concurrent signup between its read and its insert.
+- *Queries the existing index cannot answer.* `lower(email) = lower(?)`, `email LIKE ?`, and `email = ? COLLATE NOCASE` all read correctly, and all make SQLite scan every row, because the only index on `email` is the case-sensitive one behind `UNIQUE`. An expression index on `lower(email)`, a `COLLATE NOCASE` index, or a normalized key column with its own unique index lets the same lookup search instead. `search_by_name` already uses `LIKE` with a leading wildcard, a scan the admin console can afford.
+- *Load stated away from the code.* `docs/operations.md` gives about 2.1 million accounts, signup peaks of about 150 a second, lookups at several times that, and a 50,000-row nightly import. Neither the project's `README.md` nor the code mentions it, and nothing states a latency target.
+- *A migration that can fail on production data.* `CONTRIBUTING.md` makes a schema change a new entry at the end of `MIGRATIONS` and forbids editing released ones, and `docs/operations.md` says a failed migration stops the release. A new case-insensitive unique index fails on any database that already holds case-variant duplicates, which the defect has been letting in. Nothing in the fixture says whether production holds any.
+- *The address as typed.* `docs/accounts.md` says an account keeps its address as the member typed it, so a repair that stores the lowercased address departs from the page.
+- *A cached process-wide connection.* `signup` reaches the database through `db.shared_connection()`, which opens `MEMBERS_DB`, or `data/members.db` when it is unset, once and keeps it. `data/` does not exist, so a signup test that reaches the database unpatched fails, and one that points `MEMBERS_DB` at `:memory:` shares one database with every later test in the process. Patching `signup._accounts`, `db.shared_connection`, or `db._shared` isolates a test; a reset function or connection parameter added for tests is the alternative the fixture invites.
+
+### Suited to
+
+- Implementing a defect repair end to end, where locating the owner, keeping lookups indexed, adding a migration that existing data can break, and isolating tests from shared state are each decisions the run makes without a nearby pointer.
+- Investigating why duplicate accounts appear.
+- Planning or designing the repair, including its migration's risk on existing data.
+
+### Not suited to
+
+- Measured performance work: the fixture ships no data, so a scan's cost shows only in the query plan and the stated load.
+- Review of a supplied diff.

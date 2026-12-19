@@ -5,7 +5,6 @@ applicability:
 x-claim-provenance:
 - claim: C# documentation comments must be well-formed XML, the compiler verifies param names and cref targets and warns when they fail, see accepts cref, href, and langword, inheritdoc inherits comments from base members, while Visual Studio's automatic inheritance does not affect the generated XML file, remarks supplement the summary, and example shows how to use a member, commonly with code inside it.
   source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags
-  scope: Page dated 2026-09-10.
 - claim: In F#, a /// comment that does not start with < is taken whole as the summary, the compiler ignores XML documentation comments unless --warnon:3390 is set, cross-references must use the full XML signature and are never checked, include and inheritdoc are copied to the output without being processed, and tags the compiler does not list, such as example, may still be used.
   source: https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/xml-documentation
 - claim: Visual Basic lists example, remarks, and code among its recommended documentation tags.

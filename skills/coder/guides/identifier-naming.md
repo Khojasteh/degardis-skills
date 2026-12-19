@@ -1,7 +1,8 @@
 ---
 title: Identifier naming
 applicability:
-- When an identifier in code that will be kept is introduced or renamed
+- When the work writes or changes code that will be kept
+- When a name for something in code that will be kept is proposed or judged apart from writing that code
 x-claim-provenance:
 - claim: The length of a name should be proportional to the size of its scope and inversely proportional to the number of times it is used within that scope; types and type-like words, and words clear from the surrounding context, are omitted from most variable names; letters are not dropped to save typing; a constant's name explains what the value denotes rather than deriving from the value.
   source: https://google.github.io/styleguide/go/decisions

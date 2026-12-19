@@ -6,6 +6,8 @@ cues:
 goal: An evidence-backed account of the named software surface at the fixed depth, made of the quality of its code, overall, in the named concern, or against the named standard, when the request asks for it and a prioritized roadmap unless the request asks only for that quality, distinguishes inspected, sampled, and unreached parts, and leaves project source unchanged.
 knowledge:
 - authorized-software-surface
+- report-task-limits
+- allowances
 - project-grounding
 - codebase-health-dimensions
 guides:
@@ -35,7 +37,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - work-slicing

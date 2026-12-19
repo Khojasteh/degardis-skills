@@ -5,6 +5,7 @@ cues:
 goal: The authorized software change is present in the requested surface, its affected contracts and state are reconciled, and proportionate current-run evidence verifies the requested outcome, or the result is reported at the exact incomplete state with no unsupported completion claim.
 knowledge:
 - authorized-software-surface
+- allowances
 - project-grounding
 - change-baseline
 guides:
@@ -40,7 +41,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - change-descriptions

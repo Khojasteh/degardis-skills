@@ -5,6 +5,8 @@ cues:
 goal: A decision-ready design proposal gives whoever decides on it the recommended design, or the viable designs the evidence cannot separate, with the trade-offs and open questions that bear on the decision, is delivered in the response or as the design document the request asks for, and leaves every other project file unchanged.
 knowledge:
 - authorized-software-surface
+- report-task-limits
+- allowances
 - project-grounding
 - change-baseline
 guides:
@@ -39,7 +41,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - work-slicing
@@ -47,7 +48,7 @@ guides:
 
 A design request asks which design should be built and why, for whoever decides on it, not for the work to be ordered or carried out.
 
-Establish the requested outcome, who decides on the design, the starting state that bears on it, and the facts still open. Inspect code, configuration, tests, history, platform constraints, and available tooling until every question that could change the choice of design is settled or stands open. The design request authorizes running a command whose effects stay confined to disposable output, and any other effect needs authority of its own.
+Establish the requested outcome, who decides on the design, the starting state that bears on it, and the facts still open. Inspect code, configuration, tests, history, platform constraints, and available tooling until every question that could change the choice of design is settled or stands open. The design request authorizes running a command to settle such a question.
 
 Where the evidence separates one viable design from the rest, recommend it; where it does not, present each viable design with the fact or decision that would separate them and who supplies it, since a recommendation the evidence cannot carry reads to the decider as settled.
 

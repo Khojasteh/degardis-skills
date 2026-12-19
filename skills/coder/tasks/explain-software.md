@@ -1,7 +1,7 @@
 ---
 title: Explain how software works
 cues:
-- how existing software works should be explained to the requester
+- how existing software works should be explained
 goal: The requester receives an evidence-grounded explanation at the requested scope and depth, with material uncertainty explicit and the inspected boundary named wherever it limits the answer, while project source, documentation, and operational state remain unchanged.
 knowledge:
 - authorized-software-surface

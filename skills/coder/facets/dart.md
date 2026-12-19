@@ -14,7 +14,7 @@ x-claim-provenance:
   source: https://dart.dev/libraries/async/futures-error-handling
 ---
 
-The configured SDK constraint, soundness mode, target runtime, package resolution, lints, and code-generation pipeline decide which language and library features apply. Dart has enforced sound null safety since Dart 3, so the soundness mode varies only for code still on a Dart 2 SDK.
+The configured SDK constraint, soundness mode, target runtime, package resolution, lints, and code-generation pipeline decide which language and library features apply. Whether sound null safety is enforced or optional follows from the SDK the project is constrained to, so the soundness mode varies only for code on an SDK that still accepts unsound code.
 
 Nullability, value and identity semantics, synchronous versus asynchronous error delivery, future and stream ownership, cancellation protocol, zone behavior, isolate boundaries, serialization, and cleanup are behavioral contracts. Error delivery breaks most quietly: a function that returns a `Future` but throws before producing it raises the error synchronously, past any `catchError` the caller attached, and `Future.sync` exists to turn such a throw into a failed future. Control flow, lifecycle, and ownership run through future completion order, microtask versus event-queue scheduling, unawaited work, zone error handling, stream subscription pause/cancel behavior, and resource cleanup.
 

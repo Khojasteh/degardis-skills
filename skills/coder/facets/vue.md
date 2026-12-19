@@ -10,7 +10,7 @@ x-claim-provenance:
   source: https://vuejs.org/guide/scaling-up/ssr.html
 ---
 
-The configured Vue version, Options or Composition conventions, build and template mode, router and store, SSR or hydration setup, and plugin set decide which APIs apply. Vue 2 reached end of life at the end of 2023 and receives no further updates, security fixes included, so a defect found in Vue 2 itself stays unfixed upstream.
+The configured Vue version, Options or Composition conventions, build and template mode, router and store, SSR or hydration setup, and plugin set decide which APIs apply. Vue 2 is past its end of life and receives no further updates, security fixes included, so a defect found in Vue 2 itself stays unfixed upstream.
 
 Prop and emit contracts, reactive state ownership, computed values versus side-effecting watchers, provider scope, lifecycle, routing, server and request state, accessibility, and cleanup are behavioral contracts. Reactivity is easy to lose silently: destructuring a primitive property out of a `reactive()` object, or passing it to a function, hands over a plain value that no longer tracks the source. DOM updates are batched until the next tick rather than applied as state changes, so code that reads the DOM right after a mutation sees the old state unless it waits for `nextTick()`. On the server, modules are initialized once and shared by every request, so state created at module scope rather than per request leaks one user's data into another's response.
 

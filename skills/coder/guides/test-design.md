@@ -9,6 +9,12 @@ x-claim-provenance:
 - claim: Test frameworks can provide scheduling constraints to prevent unsupported concurrent use of shared test resources.
   source: https://xunit.net/docs/running-tests-in-parallel
   scope: xUnit.net v2 and v3 test collections
+- claim: Tests should be sensitive to changes in the behavior of the code under test and should not change their result if the structure of the code changes.
+  source: https://testdesiderata.com/
+  scope: Kent Beck, Test Desiderata, the Behavioral and Structure-insensitive properties.
+- claim: When the internals of a system are refactored without modifying its interface, its tests should not need to change, and the most important way to ensure this is to test through the public API rather than implementation details.
+  source: https://abseil.io/resources/swe-book/html/ch12.html
+  scope: Software Engineering at Google, chapter 12, Strive for Unchanging Tests and Test via Public APIs.
 ---
 
 Add or revise a maintained automated test only when it is the appropriate durable observer for a contract or material regression risk not already covered; if no distinct future contract violation would make a proposed test fail, do not add it merely because code changed. The converse holds as strictly: a test must keep passing through every change that keeps its contract, such as a restructuring, a renamed internal, a reordered call, or a reworded message no consumer was promised. One that fails under such a change observes how the code is built rather than what it promises, so it breaks when the code is improved, says nothing about any consumer, and teaches the next change to edit tests until they pass. For each test, name the contract it observes, the source that makes it a contract, and the consumer who relies on it, and reach the behavior through the surface that consumer uses. Behavior with no consumer outside its own unit, such as a private helper, an internal call sequence, or an intermediate representation, is covered through the behavior it serves.

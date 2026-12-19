@@ -26,6 +26,7 @@ guides:
 - source-comments
 - documentation-evidence
 - code-style
+- identifier-naming
 - structural-cost
 - structural-transformations
 - abstraction-boundaries

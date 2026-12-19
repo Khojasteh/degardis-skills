@@ -26,6 +26,7 @@ guides:
 - documentation-work
 - source-comments
 - documentation-evidence
+- identifier-naming
 - structural-cost
 - structural-transformations
 - abstraction-boundaries

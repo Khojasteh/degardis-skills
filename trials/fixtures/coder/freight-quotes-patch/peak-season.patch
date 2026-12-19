@@ -1,0 +1,66 @@
+diff --git a/freight/adapters/json_api.py b/freight/adapters/json_api.py
+index c5f391f..1cbb174 100644
+--- a/freight/adapters/json_api.py
++++ b/freight/adapters/json_api.py
+@@ -20,7 +20,7 @@ from freight.domain.quotes import Quote
+ from freight.wiring import Services
+ 
+ # The order in which a quote's lines are listed, as docs/api.md promises.
+-LINE_ORDER = ("base", "discount", "fuel", "residential", "oversize")
++LINE_ORDER = ("base", "discount", "fuel", "residential", "oversize", "peak")
+ 
+ 
+ class UnknownLineKind(RuntimeError):
+diff --git a/freight/application/quoting.py b/freight/application/quoting.py
+index d071662..2598a93 100644
+--- a/freight/application/quoting.py
++++ b/freight/application/quoting.py
+@@ -2,10 +2,16 @@
+ 
+ from __future__ import annotations
+ 
++from dataclasses import replace
++from datetime import date
++from decimal import Decimal
++
+ from freight.application.dto import QuoteInput, QuoteResult
+ from freight.application.ports import AuditLog, Clock, CustomerDirectory, QuoteStore
+ from freight.domain.addresses import Address
+ from freight.domain.customers import WALK_IN
++from freight.domain.lines import PriceLine
++from freight.domain.money import percent_of
+ from freight.domain.parcels import Parcel
+ from freight.domain.quotes import (
+     VALIDITY_BUSINESS_DAYS,
+@@ -57,6 +63,10 @@ class QuoteService:
+             self._pricing,
+             valid_until=calendar.add_business_days(today, VALIDITY_BUSINESS_DAYS),
+         )
++        if _in_peak_season(ship_date) and not customer.is_flat:
++            base = quote.line("base").amount
++            peak = PriceLine("peak", "Peak season surcharge", percent_of(base, Decimal(8)))
++            quote = replace(quote, lines=quote.lines + (peak,))
+         quote_id = self._quotes.add(quote)
+         self._audit.record(
+             "quote.created",
+@@ -68,3 +78,8 @@ class QuoteService:
+ 
+     def get(self, quote_id: str) -> Quote:
+         return self._quotes.get(quote_id)
++
++
++def _in_peak_season(ship_date: date) -> bool:
++    """15 November through 31 December, both included."""
++    return (ship_date.month == 11 and ship_date.day >= 15) or ship_date.month == 12
+diff --git a/freight/domain/invoices.py b/freight/domain/invoices.py
+index 91b7afa..c07e4e6 100644
+--- a/freight/domain/invoices.py
++++ b/freight/domain/invoices.py
+@@ -17,6 +17,7 @@ LINE_ACCOUNTS: dict[str, str] = {
+     "fuel": "4100",
+     "residential": "4110",
+     "oversize": "4120",
++    "peak": "4130",
+ }
+ 
+ 

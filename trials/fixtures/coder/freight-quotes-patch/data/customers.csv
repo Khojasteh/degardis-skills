@@ -1,0 +1,5 @@
+customer_id,name,tier,discount_percent
+C-1001,Tulip & Sons,standard,0
+C-2001,Noordzee Outdoor,contract,10
+C-2002,Fietsfabriek Oost,contract,12.5
+C-3001,Maas Meubel,flat,15

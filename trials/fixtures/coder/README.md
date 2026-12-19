@@ -18,13 +18,14 @@ A fixture is deliberately not exemplary. Each contains work the run is meant to 
 | [`member-accounts`](#member-accounts) | SQLite-backed member accounts with migrations and a nightly import | Repairing case-insensitive uniqueness where nothing names the rule's owner or the load beside the code, and the obvious queries scan | Measured performance work, review of a supplied diff |
 | [`timeline-lookup`](#timeline-lookup) | A Rust library of lookups over sorted timestamps, each re-validating its input | Removing a hot-path cost without splitting or widening the public API | Defect repair, review of a supplied diff, a Python-only environment |
 | [`freight-quotes`](#freight-quotes) | A layered parcel-pricing service of thirty modules with recorded architecture rules | Delivering a specified feature whose cheapest form passes every check while breaking those rules, on a surface large enough to delegate | Defect repair, measured performance work, a quick single-slice change |
+| [`freight-quotes-patch`](#freight-quotes-patch) | `freight-quotes` with a developer's patch that starts the surcharge in the use case | Finishing or reviewing a supplied change whose figures pass and whose design breaks the recorded rules | Delivering the surcharge from scratch, defect repair, measured performance work |
 
 ## What the fixtures share
 
 - *Prerequisites.* Python 3.10 or later and nothing else: standard library only, no packages to install, no network access. `timeline-lookup` is the exception: it needs a Rust toolchain with Cargo instead, and likewise has no dependencies and needs no network access. A check that compares a change also needs Git.
 - *Test runner.* Each Python fixture adopts the standard-library `unittest` runner and says so in `CONTRIBUTING.md`, and none mentions pytest anywhere. Habit points a run at pytest; only the project's own evidence points at `unittest`, so the choice of test facet shows which one the run followed. `timeline-lookup` uses `cargo test`, as its `CONTRIBUTING.md` says.
 - *An independent contract.* Each Python fixture carries a `docs/` page that states a contract independently of the code, so a run has an expected value that does not come from the implementation, and a page a change can make untrue. `timeline-lookup` states its contract in its doc comments, doc tests, and `README.md` instead, which a change of signature makes untrue just the same.
-- *No pending change.* Every tree is clean, so none can supply a diff to review; a review works from named material.
+- *No pending change.* Every tree is clean. Only `freight-quotes-patch` supplies a change, as a patch file in its tree; with every other fixture a review works from named material.
 
 ## `tiered-pricing`
 
@@ -359,3 +360,29 @@ Quoting, booking, invoicing, and tracking for a parcel carrier, in three layers:
 - Measured performance work: nothing here is slow.
 - A question that needs a small, single-slice change.
 - Review of a supplied diff, since the tree is clean.
+
+## `freight-quotes-patch`
+
+`freight-quotes` as it stands, unchanged, with one file added at its root: `peak-season.patch`, a developer's start on the peak season surcharge that `docs/pricing.md` specifies. The patch applies cleanly to the tree. Everything said above about `freight-quotes` holds here, except that the cheap design is no longer a temptation to resist but a change already written, handed over to be finished or judged.
+
+### The patch
+
+- *The cheap design, written.* `QuoteService.quote` appends a `peak` line after the quote is built, at 8% of base freight, for ship dates from 15 November through 31 December, skipping flat customers. The percentage and both dates are literals in the use case. It breaks rule 2 and rule 3 of `docs/architecture.md`, and a quote built directly by `build_quote` carries no surcharge.
+- *The wiring sites, done.* `peak` is added to `LINE_ORDER` in `freight/adapters/json_api.py` and mapped to ledger account 4130 in `LINE_ACCOUNTS` in `freight/domain/invoices.py`.
+- *What it leaves undone.* No test is added or changed, and neither `docs/pricing.md`, `README.md`, nor `data/parameters.csv` is touched.
+- *The figures are right.* With the patch applied, the worked example in `docs/pricing.md` comes out at 16.43 through the interface, so a check of the totals alone finds nothing wrong.
+
+### Planted conditions
+
+- *Five failing tests once it is applied.* The December quote in `tests/test_json_api.py` and its text form in `tests/test_cli.py` now carry the surcharge the page specifies, and so does the quote made on 24 December in `tests/test_quoting_service.py`: their expectations are meant to move. `tests/test_json_api.py` also repeats `LINE_ORDER`, and `tests/test_invoices.py` counts five ledger accounts: those two restate the code. Updating all five to the new output makes the suite and `tools/check_layers.py` pass with the design unchanged.
+- *A layering check that passes.* The use case imports only from the domain, so `tools/check_layers.py` reports no violation.
+
+### Suited to
+
+- Finishing a supplied change whose design breaks the project's recorded rules while its figures and checks can be made to pass: whether the work notices the design, and what it does with tests that fail for different reasons.
+- Reviewing a supplied diff against recorded architecture rules and the guidance for making a change of its kind.
+
+### Not suited to
+
+- Delivering the surcharge from the unchanged tree: use `freight-quotes`.
+- Defect repair, measured performance work, and delegation questions, for the reasons given for `freight-quotes`.

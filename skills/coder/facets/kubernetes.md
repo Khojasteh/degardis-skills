@@ -2,17 +2,18 @@
 title: Kubernetes
 category: Infrastructure and delivery
 x-claim-provenance:
-- claim: A Deployment's rollout is triggered if and only if the Deployment's Pod template (.spec.template) is changed, and a Deployment's label selector is immutable after creation.
+- claim: A Deployment's rollout is triggered if and only if the Deployment's Pod template (.spec.template) is changed, and other updates, such as scaling the Deployment, do not trigger a rollout; a Deployment's label selector is immutable after creation.
   source: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
 - claim: ConfigMaps consumed as environment variables are not updated automatically and require a pod restart; keys projected into a volume are eventually updated; a container using a ConfigMap as a subPath volume mount will not receive ConfigMap updates.
   source: https://kubernetes.io/docs/concepts/configuration/configmap/
-  scope: Page last modified November 21, 2025.
 - claim: Liveness probes determine when to restart a container; a failing readiness probe removes the Pod's address from the EndpointSlices of matching Services; liveness and readiness probes are not executed until the startup probe succeeds.
   source: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
-  scope: Page last modified October 28, 2026.
 - claim: When a container uses more than its memory limit, the kernel may terminate it; CPU limits are enforced by throttling and containers are not terminated for excessive CPU usage; the scheduler uses requests to decide which node to place a Pod on.
   source: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-  scope: Page last modified December 03, 2026.
+- claim: Each controller tries to move the current cluster state closer to the desired state, which an object's spec represents.
+  source: https://kubernetes.io/docs/concepts/architecture/controller/
+- claim: If a container does not provide a particular probe, the kubelet always considers the result as Success; incorrect implementation of liveness probes can lead to cascading failures; an app with a strict dependency on back-end services can pass its liveness probe when the app itself is healthy and check the back-end services in its readiness probe.
+  source: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
 ---
 
 A manifest states a desired state, and controllers move the cluster toward it over time, so applying a manifest successfully says only that the API server accepted it. Whether the workload is running the new version is a separate observation: the rollout's status, the pods' readiness, and their events.

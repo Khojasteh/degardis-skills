@@ -4,7 +4,8 @@ category: Framework and library
 x-claim-provenance:
 - claim: Test data should never be used to make choices about the model; the general rule is to never call fit on the test data; transformations must be learnt only from the training data; the scikit-learn pipeline is a way to prevent data leakage; for reproducible results across executions, no use of random_state=None remains.
   source: https://scikit-learn.org/stable/common_pitfalls.html
-  scope: scikit-learn 1.10.0 documentation, sections on data leakage and controlling randomness.
+- claim: There are no supported ways to load a model trained with a different version of scikit-learn, and loading a pickle-based format can execute arbitrary code.
+  source: https://scikit-learn.org/stable/model_persistence.html
 ---
 
 Every estimator learns from the data passed to `fit`, and that includes preprocessing. A scaler, an imputer, an encoder, a feature selector, and a dimensionality reduction each store statistics of what they were fitted on, so fitting one on the full dataset before splitting lets information from the test rows into training. The scores that follow look better than the model is, and nothing fails. The same leak happens through cross-validation when preprocessing is fitted once outside the folds, through target-derived features, through duplicate or near-duplicate rows on both sides of a split, and through time-ordered or grouped data split at random.

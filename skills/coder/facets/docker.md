@@ -10,6 +10,16 @@ x-claim-provenance:
   source: https://docs.docker.com/reference/dockerfile/
 - claim: Image tags are mutable, meaning a publisher can update a tag to point to a new image, and pinning an image to a digest fixes the exact image.
   source: https://docs.docker.com/build/building/best-practices/
+- claim: An image is an ordered stack of layers, each a set of filesystem changes, files added, changed, or deleted, and once a layer is created it never changes; removing a container deletes its writable layer.
+  source: https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/
+- claim: In a multi-stage build, artifacts are copied selectively from one stage to another, leaving behind everything not wanted in the final image.
+  source: https://docs.docker.com/build/building/multi-stage/
+- claim: Data written to a container's writable layer does not persist when the container is destroyed.
+  source: https://docs.docker.com/engine/storage/
+- claim: A multi-platform build targets several operating system and CPU architecture combinations so that one image can run on each of them.
+  source: https://docs.docker.com/build/building/multi-platform/
+- claim: The default user within a container is root, and the defaults an image sets, among them its entrypoint, command, environment variables, user, and working directory, can be overridden when the image is run.
+  source: https://docs.docker.com/engine/containers/run/
 ---
 
 An image is built instruction by instruction, each producing a layer the build cache can reuse, so what a build does depends on what the cache already holds as well as on the Dockerfile. `COPY` and `ADD` are rebuilt when the files they take change. A `RUN` instruction is matched on its command string alone: `RUN apt-get update` is not run again on a later build while its text is unchanged, so a cached layer can hold a package index, a download, or a clone from an earlier day. Once one instruction misses the cache, every instruction after it is rebuilt, which makes instruction order a cost decision, and a build that passes locally from a warm cache is not evidence about a clean one.

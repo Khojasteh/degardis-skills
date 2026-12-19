@@ -4,22 +4,16 @@ category: Infrastructure and delivery
 x-claim-provenance:
 - claim: State is a necessary requirement for Terraform to function; Terraform uses it to map configuration to the real world, and a plan must know the current state of resources.
   source: https://developer.hashicorp.com/terraform/language/state/purpose
-  scope: Terraform v1.17.x documentation.
 - claim: Local state is stored in a plaintext file, and the state file is to be treated as sensitive data and kept out of Git workflows.
   source: https://developer.hashicorp.com/terraform/language/state/sensitive-data
-  scope: Terraform v1.17.x documentation.
 - claim: When an argument cannot be updated in place, Terraform by default destroys the existing object and then creates a replacement; create_before_destroy creates the replacement first; with prevent_destroy set, Terraform rejects plans that would destroy the object; ignore_changes names attributes Terraform ignores when planning updates.
   source: https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle
-  scope: Terraform v1.17.x documentation.
 - claim: The dependency lock file records provider selections, belongs in version control, and tracks only provider dependencies; version selections for remote modules are not remembered.
   source: https://developer.hashicorp.com/terraform/language/files/dependency-lock
-  scope: Terraform v1.17.x documentation.
 - claim: A moved block updates a resource's address without destroying it.
   source: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
-  scope: Terraform v1.17.x documentation.
 - claim: The -target option is for exceptional circumstances only and is not recommended for routine operations; a saved plan file contains sensitive values in cleartext.
   source: https://developer.hashicorp.com/terraform/cli/commands/plan
-  scope: Terraform v1.17.x documentation.
 ---
 
 A Terraform configuration describes resources, and the state records which real object each resource address stands for. Every plan is computed from three things: the configuration, the state, and what the provider reports about the real objects. A change to any of them changes the plan, so the same configuration can plan nothing in one workspace and a replacement in another. The state is therefore part of the system and not a cache: losing it, editing it by hand, or pointing a configuration at the wrong one detaches the configuration from what exists.

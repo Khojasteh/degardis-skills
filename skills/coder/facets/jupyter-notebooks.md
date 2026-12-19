@@ -4,7 +4,6 @@ category: Runtime and platform
 x-claim-provenance:
 - claim: The notebook format is defined by a JSON schema; a code cell has an execution_count, which is an integer or null, and a list of outputs associated with executing that code.
   source: https://nbformat.readthedocs.io/en/latest/format_description.html
-  scope: nbformat format description for notebook format 4.
 ---
 
 A notebook is a document and a live session at once, and the two can disagree. The file holds cells in document order; the kernel holds whatever state the cells left behind in the order they were actually run. A cell can depend on a variable defined by a cell below it, by a cell since edited or deleted, or by a run with different inputs, so a notebook whose outputs look right may not produce them when run from top to bottom. The execution counts stored with each cell show the order of the last runs, and gaps or decreasing numbers show that the saved outputs did not come from one clean pass.

@@ -1,7 +1,7 @@
 ---
 title: Create or revise software documentation
 cues:
-- project documentation, such as documents, source comments, or docstrings, rather than text the running software displays or emits, should be written or changed
+- project documentation, such as documents, comments, or docstrings, rather than text the running software shows, should be written or changed
 goal: The authorized project documentation states the requested software behavior or procedure from established sources of truth, reaches its intended reader, passes evidence sensitive to the reader path, and leaves executable software, including the text it displays or emits, and operational state unchanged.
 knowledge:
 - authorized-software-surface

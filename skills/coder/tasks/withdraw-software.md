@@ -1,5 +1,5 @@
 ---
-title: Withdraw an existing software feature or construct
+title: Withdraw a software feature or construct
 cues:
 - an existing software capability or construct should stop being available or supported, with nothing taking its place
 goal: The requested capability or construct is withdrawn to the authorized degree, every affected surviving contract is reconciled, obsolete owned material is removed or deliberately retained for a stated compatibility reason, and current evidence establishes the resulting supported surface.

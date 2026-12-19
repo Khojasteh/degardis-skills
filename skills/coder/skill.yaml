@@ -53,5 +53,5 @@ content:
   - facets/*.md
 interface:
   display_name: Coder
-  short_description: Software engineering on codebases and software products
+  short_description: Software engineering on code, in a project or standalone
   default_prompt: Use coder to review the changes on this branch for bugs and risky code.

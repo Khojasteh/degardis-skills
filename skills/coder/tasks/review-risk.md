@@ -25,6 +25,7 @@ guides:
 - technology-change
 - implementation-modernization
 - work-slicing
+- code-style
 - identifier-naming
 - test-design
 - test-failures

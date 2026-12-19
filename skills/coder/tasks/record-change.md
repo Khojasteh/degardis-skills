@@ -16,7 +16,7 @@ handoffs:
   - When recording or integrating the work needs a change to the software beyond reconciling what the two sides already intended, the requester authorized that change, and it is not yet made
 ---
 
-This task changes version-control state and the records that describe a change, not what the software does. Each of its effects needs its own ask: recording a commit, rewriting one, pushing, opening or updating a change request, merging, and tagging. A request for one of them, such as to commit, asks for no other, such as to push.
+This task changes version-control state and the records that describe a change, not what the software does. Each of its effects needs its own ask: recording a commit, rewriting one, pushing, opening or updating a change request, merging, and tagging. A request for one of them, such as to commit, asks for no other, such as to push, except an effect it cannot happen without, as a change request cannot be opened until its branch is published.
 
 Establish the repository's state under [[guide:version-control]] before acting: the branch and its upstream, what is staged, unstaged, and untracked, and any operation in progress. Decide what belongs to the work being recorded under [[guide:workspace-integrity]]: unrelated modifications, generated output, and anything that could hold a secret stay out unless the request names them, and where it is unclear what the request covers, that is the requester's to say.
 

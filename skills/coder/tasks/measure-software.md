@@ -30,7 +30,7 @@ handoffs:
 
 This task may run the software but does not repair or alter it. Fixing the subject or editing its configuration to obtain a different result would report on software other than the software asked about.
 
-Identify what is to be run, its inputs and workload, the project revision, configuration, and environment before running.
+Identify what is to be run, its inputs and workload, the project revision, configuration, and environment before running. When it applies, design the run under [[guide:experiment-design]] before starting it.
 
 Then run it, as the request for the observation or measurement authorizes. Classify a failure under [[principle:software-evidence]] before attributing it to the subject: an invalid harness, an unavailable dependency, or an environment fault is reported as what it is, and only a run whose harness, dependencies, and environment are sound shows the software's behavior.
 

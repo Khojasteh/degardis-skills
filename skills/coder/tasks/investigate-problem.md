@@ -10,6 +10,7 @@ knowledge:
 guides:
 - user-interface-work
 - failure-investigation
+- experiment-design
 - performance-evidence
 - performance-comparisons
 - technology-change

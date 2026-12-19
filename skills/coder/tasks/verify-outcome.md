@@ -10,6 +10,7 @@ knowledge:
 guides:
 - change-contract
 - user-interface-work
+- experiment-design
 - performance-evidence
 - performance-comparisons
 - technology-change

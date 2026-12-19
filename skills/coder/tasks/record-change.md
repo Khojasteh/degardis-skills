@@ -5,7 +5,6 @@ cues:
 goal: The requested version-control outcome holds for exactly the work it was asked for, whether a commit, a change request, or a merged or rebased branch; each record says what its change does and why from evidence that holds; conflicts are resolved with both sides' contracts kept; and nothing is published or rewritten beyond what the request asked.
 knowledge:
 - authorized-software-surface
-- project-grounding
 guides:
 - workspace-integrity
 - version-control

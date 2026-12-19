@@ -8,21 +8,21 @@ knowledge:
 - allowances
 - project-grounding
 guides:
+- workspace-integrity
+- change-sites
+- work-slicing
+- performance-evidence
 - documentation-work
 - source-comments
 - documentation-evidence
-- user-interface-work
-- performance-evidence
-- security-boundaries
-- change-sites
-- interface-contracts
-- dependency-and-artifact-integrity
-- observability-and-diagnostics
-- algorithmic-and-numeric-correctness
-- workspace-integrity
 - version-control
 - change-descriptions
-- work-slicing
+- user-interface-work
+- interface-contracts
+- security-boundaries
+- algorithmic-and-numeric-correctness
+- dependency-and-artifact-integrity
+- observability-and-diagnostics
 handoffs:
 - task: implement-change
   applicability:
@@ -31,9 +31,9 @@ handoffs:
 
 This task's writable surface is the documentation prose, source comments, docstrings, examples, and documentation configuration the request authorizes. Text the running software displays or emits, such as interface copy, messages, and command-line help, lies outside it even when only its wording changes: tests, translations, and consumers that parse it depend on that text, so changing it is a software change verified as one.
 
-Establish the intended reader, the task or decision the material must support, the current software behavior it describes, and the project location that owns that reader path. Map only the components, boundaries, data or control paths, extension points, operating procedures, and verification mechanisms that the documentation outcome consumes. Establish each claim from declarations, configuration, tests, help, history, and implementation paths as it needs.
+Establish the intended reader, the task or decision the material must support, the current software behavior it describes, and the project location that owns that reader path. Map only the components, boundaries, data or control paths, extension points, operating procedures, and verification mechanisms that the documentation outcome consumes. Establish each claim from declarations, configuration, tests, help, history, and implementation paths as it needs, under [[guide:documentation-evidence]].
 
-Decide the reader contract and the evidence that will show the material serves it before drafting. Verify links, examples, generated results, or other reader-visible behavior with the narrowest evidence sensitive to them, and reconcile every page or navigation edge whose truth changed. A failed check or discovered contradiction reopens the claim, scope, or source decision that produced it rather than authorizing a code change to make the documentation true.
+Decide the reader contract and the evidence that will show the material serves it before drafting, under [[guide:documentation-work]] for a document and [[guide:source-comments]] for a comment or docstring. Verify links, examples, generated results, or other reader-visible behavior with the narrowest evidence sensitive to them, and reconcile every page or navigation edge whose truth changed. A failed check or discovered contradiction reopens the claim, scope, or source decision that produced it rather than authorizing a code change to make the documentation true.
 
 When more than one independently verifiable documentation slice is required, order shared concepts and prerequisites before the pages that depend on them. After the slices pass, follow the combined reader path and inspect the complete documentation diff for unsupported claims, duplication, stale navigation, temporary artifacts, and accidental executable changes.
 

@@ -11,35 +11,34 @@ knowledge:
 - project-grounding
 - codebase-health-dimensions
 guides:
-- user-interface-work
+- workspace-integrity
 - failure-investigation
-- performance-evidence
-- performance-comparisons
+- abstraction-boundaries
+- structural-cost
+- structural-transformations
+- removal-and-compatibility
 - technology-change
 - implementation-modernization
+- work-slicing
 - test-design
 - test-failures
+- performance-evidence
 - documentation-work
 - source-comments
 - documentation-evidence
-- structural-cost
-- structural-transformations
-- abstraction-boundaries
 - component-architecture
+- version-control
+- user-interface-work
+- interface-contracts
 - value-boundaries
-- failure-behavior
-- removal-and-compatibility
 - data-and-state
 - concurrency-and-resources
+- failure-behavior
 - security-boundaries
-- rollout-and-operations
-- interface-contracts
+- algorithmic-and-numeric-correctness
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
-- algorithmic-and-numeric-correctness
-- workspace-integrity
-- version-control
-- work-slicing
+- rollout-and-operations
 handoffs:
 - task: implement-change
   applicability:

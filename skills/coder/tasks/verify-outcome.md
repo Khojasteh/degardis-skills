@@ -8,34 +8,33 @@ knowledge:
 - report-task-limits
 - project-grounding
 guides:
+- workspace-integrity
 - change-contract
-- user-interface-work
-- experiment-design
-- performance-evidence
-- performance-comparisons
+- change-sites
+- structural-cost
+- structural-transformations
+- removal-and-compatibility
 - technology-change
 - implementation-modernization
 - test-design
 - test-failures
+- experiment-design
+- performance-evidence
 - documentation-work
 - source-comments
 - documentation-evidence
-- structural-cost
-- structural-transformations
-- change-sites
+- version-control
+- user-interface-work
+- interface-contracts
 - value-boundaries
-- failure-behavior
-- removal-and-compatibility
 - data-and-state
 - concurrency-and-resources
+- failure-behavior
 - security-boundaries
-- rollout-and-operations
-- interface-contracts
+- algorithmic-and-numeric-correctness
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
-- algorithmic-and-numeric-correctness
-- workspace-integrity
-- version-control
+- rollout-and-operations
 handoffs:
 - task: investigate-problem
   applicability:

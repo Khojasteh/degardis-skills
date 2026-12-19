@@ -2,6 +2,8 @@
 title: Security boundaries
 applicability:
 - When the outcome depends on what may cross a trust boundary or who may act across it
+- When a step would turn off, widen, or route around a check that guards access, identity, or integrity
+- When the work handles a credential, key, or token
 x-claim-provenance:
 - claim: A product that does not validate, or incorrectly validates, a certificate might allow an attacker to spoof a trusted entity by interfering in the communication path.
   source: https://cwe.mitre.org/data/definitions/295.html

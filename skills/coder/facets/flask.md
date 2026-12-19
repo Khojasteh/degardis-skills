@@ -4,10 +4,8 @@ category: Framework and library
 x-claim-provenance:
 - claim: Flask's session is implemented on top of cookies signed cryptographically, so the user can look at the contents of the cookie but not modify it without the secret key used for signing.
   source: https://flask.palletsprojects.com/en/stable/quickstart/
-  scope: Flask 3.1.x documentation.
 - claim: Unless customized, Flask enables Jinja autoescaping for templates ending in .html, .htm, .xml, .xhtml, and .svg rendered with render_template() and for all strings rendered with render_template_string(), and a template can opt in or out with the autoescape tag.
   source: https://flask.palletsprojects.com/en/stable/templating/
-  scope: Flask 3.1.x documentation.
 - claim: The request is not active while a streamed response's generator runs, because the view has already returned, so accessing it raises RuntimeError unless the generator is wrapped with stream_with_context(); headers cannot change after streaming starts, so the session must not be modified in the generator.
   source: https://flask.palletsprojects.com/en/stable/patterns/streaming/
 - claim: Werkzeug's ProxyFix middleware should be used only when the application is actually behind a proxy and configured with the number of proxies that set each header, because incoming headers can be faked and a wrong configuration can be a security issue.

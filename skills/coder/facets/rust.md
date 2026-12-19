@@ -10,10 +10,9 @@ x-claim-provenance:
   source: https://doc.rust-lang.org/cargo/reference/features.html
 - claim: Resolver version 2 is the default for edition 2021 and resolver version 3 for edition 2024; the resolver is a workspace-wide setting taken from the top-level package, and a virtual workspace sets it in its [workspace] table.
   source: https://doc.rust-lang.org/cargo/reference/resolver.html
-  scope: Cargo reference, read 2026-09.
 - claim: Cargo's feature resolver applies the same options for resolver versions 2 and 3, decoupling build-dependency and proc-macro features from normal dependencies, decoupling dev-dependency features unless dev units are built, and ignoring features of inactive targets.
   source: https://github.com/rust-lang/cargo/blob/07b80494920f3824e2515e536b76ff282e23993e/src/resolver/features.rs#L198-L224
-  scope: Cargo source at commit 07b80494, committed 2026-09-25.
+  scope: Cargo source at commit 07b80494.
 - claim: In Rust 2024, temporaries created while evaluating the tail expression of a block, function, or closure body are dropped before the block's local variables, whereas in Rust 2021 they were dropped after them.
   source: https://doc.rust-lang.org/edition-guide/rust-2024/temporary-tail-expr-scope.html
 ---

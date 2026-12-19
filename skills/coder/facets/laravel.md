@@ -4,10 +4,8 @@ category: Framework and library
 x-claim-provenance:
 - claim: Once the configuration has been cached with config:cache, the .env file is not loaded during requests or Artisan commands, so the env function returns only external, system-level environment variables and should be called only from configuration files.
   source: https://laravel.com/docs/configuration
-  scope: Laravel 13.x documentation, read 2026-09.
 - claim: A queued job that accepts an Eloquent model serializes only the model identifier, and the queue system re-retrieves the full model and its loaded relationships from the database when the job is handled; a job dispatched within a database transaction may be processed before the transaction commits unless the connection's after_commit option or the job's afterCommit method defers dispatch until open parent transactions commit.
   source: https://laravel.com/docs/queues
-  scope: Laravel 13.x documentation, read 2026-09.
 - claim: Laravel 11 introduced a new default application structure with fewer service providers, middleware, and configuration files, and the upgrade guide does not recommend that Laravel 10 applications migrate their structure, because Laravel 11 also supports the Laravel 10 structure.
   source: https://laravel.com/docs/11.x/upgrade
 ---

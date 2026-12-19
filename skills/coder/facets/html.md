@@ -6,10 +6,10 @@ x-claim-provenance:
   source: https://www.w3.org/TR/using-aria/
 - claim: The button type attribute's missing value default and invalid value default are the Auto state, and a button in the Auto state without command and commandfor attributes, and whose parent is not a select element, is a submit button.
   source: https://html.spec.whatwg.org/multipage/form-elements.html
-  scope: WHATWG HTML Living Standard, read 2026-09.
+  scope: WHATWG HTML Living Standard.
 - claim: The p element's content model is phrasing content, and its end tag can be omitted when it is immediately followed by elements including div, table, ul, form, or a heading.
   source: https://html.spec.whatwg.org/multipage/grouping-content.html
-  scope: WHATWG HTML Living Standard, read 2026-09.
+  scope: WHATWG HTML Living Standard.
 ---
 
 Supported browsers, templating and sanitization boundaries, localization and writing directions, progressive-enhancement needs, and server-versus-client ownership of initial markup define the HTML environment, and element, attribute, and API availability depends on the configured browser matrix. Native elements follow from meaning and interaction contract, and headings, landmarks, lists, tables, links, buttons, forms, labels, validation, live regions, and document metadata follow from the content model.

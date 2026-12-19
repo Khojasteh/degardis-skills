@@ -6,7 +6,6 @@ x-claim-provenance:
   source: https://www.postgresql.org/docs/current/transaction-iso.html
 - claim: REPEATABLE READ is the default isolation level for InnoDB.
   source: https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html
-  scope: MySQL 8.4.
 - claim: In PostgreSQL, NOT IN yields null rather than true if the left-hand expression is null, or if there are no equal right-hand values and at least one right-hand row yields null.
   source: https://www.postgresql.org/docs/current/functions-subquery.html
 - claim: In PostgreSQL, rows returned without a chosen sort are in an unspecified order that depends on scan and join plan types and on-disk order and must not be relied on.

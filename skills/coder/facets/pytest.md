@@ -8,7 +8,6 @@ x-claim-provenance:
   source: https://docs.pytest.org/en/stable/deprecations.html
 - claim: --lf re-runs only the failures from the previous run, and when none are recorded --last-failed-no-failures all, the default, runs the full suite, while none only reports that and exits successfully.
   source: https://docs.pytest.org/en/stable/how-to/cache.html
-  scope: pytest stable documentation, read 2026-09.
 - claim: A run can select tests by node id such as path::Class::test[param] or by a -k expression matched case-insensitively against file, class, and function names.
   source: https://docs.pytest.org/en/stable/how-to/usage.html
 ---

@@ -4,7 +4,6 @@ category: Test framework
 x-claim-provenance:
 - claim: Playwright Test snapshot locations can be configured with snapshotPathTemplate, including assertion-specific path templates.
   source: https://playwright.dev/docs/api/class-testconfig#test-config-snapshot-path-template
-  scope: Playwright Test 1.28+; the first-party API documents snapshotPathTemplate as added in 1.28.
 ---
 
 Each Playwright test receives a fresh browser context. Authenticated state can be shared through `storageState`, fixtures extend through `test.extend`, and routing and interception can control network behavior instead of a live external service. Role, label, and test-identifier locators pair with web-first assertions such as `expect(locator).toHaveText(...)`, which retry until the expectation holds or times out; a one-shot `textContent()` read lacks that retry contract, and `waitForTimeout` or any other fixed sleep is only elapsed time rather than evidence of application readiness.

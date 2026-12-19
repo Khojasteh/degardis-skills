@@ -4,10 +4,8 @@ category: Framework and library
 x-claim-provenance:
 - claim: Blazor render modes are Static Server, Interactive Server, Interactive WebAssembly, and Interactive Auto, which uses Blazor Server initially and client-side rendering on later visits after the bundle downloads, decides once per component without switching while it is on the page, and requires components built from a separate client project.
   source: https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes
-  scope: ASP.NET Core 8.0 and later.
 - claim: Prerendering is enabled by default for interactive components, so components render twice; state not persisted during prerendering is lost and recreated and can cause UI flicker; OnAfterRender is not called during prerendering; client-only services fail to resolve during prerendering.
   source: https://learn.microsoft.com/en-us/aspnet/core/blazor/components/prerender
-  scope: ASP.NET Core 8.0 and later.
 - claim: A Blazor WebAssembly app's code is served to clients and cannot be protected from inspection and tampering, so sensitive data must not be placed in it, and client-side authorization checks can be bypassed.
   source: https://learn.microsoft.com/en-us/aspnet/core/blazor/security/webassembly/
 ---

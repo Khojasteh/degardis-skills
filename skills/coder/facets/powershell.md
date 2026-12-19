@@ -4,13 +4,11 @@ category: Language
 x-claim-provenance:
 - claim: PowerShell array-addition performance is version-sensitive because PowerShell 7.5 optimized repeated array addition that was costly in earlier versions.
   source: https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/performance/script-authoring-considerations
-  scope: PowerShell 7.5 array-addition optimization; compare against the project's resolved version.
+  scope: Compare against the project's resolved version.
 - claim: PowerShell 6 and later default to utf8NoBOM for all text output, while Windows PowerShell 5.1 defaults are inconsistent — Out-File and the redirection operators create UTF-16LE, Set-Content and Add-Content use the ANSI code page for new files, and a BOM-less script is read as ANSI.
   source: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_character_encoding
-  scope: PowerShell 7.6 documentation.
 - claim: When $PSNativeCommandUseErrorActionPreference is $true, native commands with nonzero exit codes issue errors according to $ErrorActionPreference; its default is $false, and the feature was added in PowerShell 7.4.
   source: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables
-  scope: PowerShell 7.6 documentation dated 2026-06-29.
 - claim: Output of remote commands is serialized and deserialized; a deserialized object is a snapshot that includes properties but no methods, except that some types such as DirectoryInfo and GUIDs are converted back into live objects.
   source: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_output
 ---

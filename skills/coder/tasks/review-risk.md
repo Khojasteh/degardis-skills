@@ -6,6 +6,7 @@ goal: The named material or change is reviewed across the boundary the request s
 knowledge:
 - authorized-software-surface
 - project-grounding
+- change-baseline
 guides:
 - change-contract
 - change-scope

@@ -7,6 +7,7 @@ goal: The bounded product the requester authorized exists in its destination, sa
 knowledge:
 - authorized-software-surface
 - project-grounding
+- change-baseline
 guides:
 - change-contract
 - change-scope

@@ -1,7 +1,8 @@
 ---
 title: Experiment design
 applicability:
-- When a run's result will be reported as a measurement or used to decide between alternatives
+- When a run's result will be reported as a measurement
+- When a run's result will decide which of several alternatives the work adopts
 x-claim-provenance:
 - claim: The sample size an experiment needs is influenced by the population standard deviation, the chosen error rates, and the difference or shift to be detected; lacking an exact standard deviation, start from an estimate based on a previous experiment or a sample standard deviation and iterate.
   source: https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm

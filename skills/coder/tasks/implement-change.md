@@ -28,6 +28,7 @@ guides:
 - identifier-naming
 - test-design
 - test-failures
+- experiment-design
 - performance-evidence
 - documentation-work
 - source-comments

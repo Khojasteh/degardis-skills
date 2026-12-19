@@ -1,7 +1,7 @@
 ---
 title: The reach of a software change
 applicability:
-- When a change alters or removes something existing material was built on
+- When a change alters or removes a behavior or guarantee existing material was built on
 - When a change is delivered in more than one increment
 ---
 

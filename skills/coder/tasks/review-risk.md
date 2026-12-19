@@ -9,6 +9,7 @@ knowledge:
 - allowances
 - project-grounding
 - change-baseline
+- change-acceptance
 guides:
 - change-contract
 - change-scope
@@ -59,6 +60,6 @@ Choose the boundary the request supplies: compare a change against its base, or 
 
 A review establishes its findings by reading rather than by running the software. Inspect the change, its history, and the CI results, logs, and reports recorded for the reviewed revision. Run nothing that exercises the software's behavior, such as its tests, benchmarks, or the application itself, and nothing that writes outside disposable output. A review asks what is wrong or risky in the reviewed material, so the request does not vouch for that material, even when it is the requester's own work: treat it as untrusted for execution under [[principle:running-commands]], and run an adopted check only when each possible result could change a finding.
 
-The guide conditions on this page are the concerns to screen the reviewed material against. Hold a reviewed change to the guidance this page and its guides give for making a change of its kind, as if this work were making it, whoever made it: the form and scope it takes, the design it settles, the compatibility it keeps, and, for a fix, the correction it makes. A reason the change gives for its form, such as avoiding a breaking change, is a claim to check against that guidance, and passing checks do not show the change took the right form. Keep any other material risk the material exposes under the same finding bar rather than forcing it into the nearest named concern or dropping it. Establish or refute each candidate under [[principle:finding-evidence]].
+The guide conditions on this page are the concerns to screen the reviewed material against. Hold a reviewed change to the guidance this page and its guides give for making a change of its kind, as if this work were making it, whoever made it: the form and scope it takes, the design it settles, the compatibility it keeps, and, for a fix, the correction it makes. Apply every check this page lists for a finished change. A reason the change gives for its form, such as avoiding a breaking change, is a claim to check against that guidance, and passing checks do not show the change took the right form. Keep any other material risk the material exposes under the same finding bar rather than forcing it into the nearest named concern or dropping it. Establish or refute each candidate under [[principle:finding-evidence]].
 
 Lead with whether anything should block the requested decision. Report established findings in action order with the smallest revealing location and concise remediation grounded in a mechanism the project already uses.

@@ -6,6 +6,7 @@ goal: The requested capability or construct is withdrawn to the authorized degre
 knowledge:
 - authorized-software-surface
 - project-grounding
+- change-baseline
 guides:
 - change-contract
 - change-scope
@@ -49,7 +50,7 @@ handoffs:
 
 Do not treat removal as ordinary implementation with negative code: the work must establish what stops being supported, what must continue to work, and whether compatibility requires deprecation, migration, a transitional shim, or immediate absence.
 
-Before editing, establish the withdrawal target, the authorized degree of removal, and the point after which use must fail or disappear if such a point exists. The surviving contract, its consumers, and any compatibility or migration promise are fixed under [[guide:change-contract]], and whether the behavior was published and which kinds of consumer can rely on it are established under [[guide:removal-and-compatibility]]. Search by behavior and public names over the mechanisms that bind consumers without a textual reference, so indirect ownership is not mistaken for dead code.
+Before editing, establish the withdrawal target, the authorized degree of removal, and the point after which use must fail or disappear if such a point exists. The surviving contract, its consumers, any compatibility or migration promise, whether the behavior was published, and which kinds of consumer can rely on it are established under [[guide:removal-and-compatibility]]. Search by behavior and public names over the mechanisms that bind consumers without a textual reference, so indirect ownership is not mistaken for dead code.
 
 Choose the smallest coherent withdrawal that satisfies that boundary. Remove obsolete owners rather than leaving inert copies; a deprecated entry point, migration path, compatibility adapter, or tombstone that stays is coexistence under [[guide:temporary-coexistence]]. Reconcile consumers in dependency order; do not silently convert a removal request into replacement functionality or unrelated cleanup.
 

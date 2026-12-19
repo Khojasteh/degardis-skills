@@ -6,6 +6,7 @@ goal: The authorized software change is present in the requested surface, its af
 knowledge:
 - authorized-software-surface
 - project-grounding
+- change-baseline
 guides:
 - change-contract
 - change-scope

@@ -11,4 +11,4 @@ Before editing comments or docstrings, detect their syntax, generator, build set
 
 Ordinary implementation comments are maintained code, not a reasoning log: add one only for a non-obvious invariant, hazard, external constraint, ownership rule, or enduring rationale that code cannot state clearly; omit step-by-step reasoning, alternatives, patch narration, obsolete history, syntax restatement, and comments that merely compensate for unclear structure. Do not restate names, signatures, types, defaults, or enumerations without adding meaning, and prefer a clearer name to a compensating comment.
 
-If a change leaves a comment or docstring untrue, update it when authorized or report the change incomplete. Merely touching a file that contains comments does not justify rewriting them.
+If a change leaves a comment or docstring untrue, update it when authorized or report the change incomplete. Validate a changed docstring or documentation comment under [[guide:documentation-validation]]. Merely touching a file that contains comments does not justify rewriting them.

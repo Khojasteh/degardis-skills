@@ -18,7 +18,8 @@ guides:
 - performance-comparisons
 - technology-change
 - implementation-modernization
-- test-work
+- test-design
+- test-failures
 - documentation-work
 - source-comments
 - documentation-evidence

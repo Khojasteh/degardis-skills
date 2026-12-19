@@ -19,7 +19,8 @@ guides:
 - performance-evidence
 - performance-comparisons
 - technology-change
-- test-work
+- test-design
+- test-failures
 - documentation-work
 - source-comments
 - documentation-evidence

@@ -16,7 +16,8 @@ guides:
 - failure-investigation
 - defect-repair
 - technology-change
-- test-work
+- test-design
+- test-failures
 - existing-test-maintenance
 - documentation-work
 - source-comments
@@ -54,6 +55,6 @@ Before editing, establish the withdrawal target, the authorized degree of remova
 
 Choose the smallest coherent withdrawal that satisfies that boundary. Remove obsolete owners rather than leaving inert copies; a deprecated entry point, migration path, compatibility adapter, or tombstone that stays is coexistence under [[guide:temporary-coexistence]]. Reconcile consumers in dependency order; do not silently convert a removal request into replacement functionality or unrelated cleanup.
 
-Derive completion evidence from the resulting contract; whether absence itself earns a maintained test follows [[guide:test-work]], and which existing tests are removed, revised, or retained follows [[guide:existing-test-maintenance]].
+Derive completion evidence from the resulting contract; whether absence itself earns a maintained test, and which existing tests are removed, revised, or retained, follow [[guide:existing-test-maintenance]].
 
 After focused evidence passes, reconcile the maintained surfaces whose truth changed, including those resting on a premise the withdrawal retired, then review the final diff for accidental replacement behavior, orphaned compatibility code, stale mentions, and unrelated deletion. Report what is no longer supported, what remains compatible, any premise the withdrawal retired and how what rested on it was reconciled, any migration the reader must perform, and the evidence establishing both the withdrawal and the surviving surface.

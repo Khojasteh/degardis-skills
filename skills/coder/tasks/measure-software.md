@@ -8,14 +8,13 @@ knowledge:
 - report-task-limits
 - project-grounding
 guides:
-- user-interface-work
-- performance-evidence
-- performance-comparisons
+- workspace-integrity
 - test-failures
+- performance-evidence
+- version-control
+- user-interface-work
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
-- workspace-integrity
-- version-control
 handoffs:
 - task: investigate-problem
   applicability:

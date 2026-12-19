@@ -12,7 +12,7 @@ x-claim-provenance:
   source: https://go.dev/doc/articles/race_detector
 ---
 
-The module's configured Go version, build tags, supported operating systems and architectures, cgo policy, and dependency ownership decide which language and library features apply. The `go` line in `go.mod` selects language semantics: since Go 1.22 each loop iteration gets fresh loop variables, but only in packages from modules whose `go` line declares 1.22 or later, so the same closure over a loop variable captures one shared variable or one per iteration depending on that line.
+The module's configured Go version, build tags, supported operating systems and architectures, cgo policy, and dependency ownership decide which language and library features apply. The `go` line in `go.mod` selects language semantics: whether each loop iteration gets fresh loop variables depends on the version that line declares for the module a package belongs to, so the same closure over a loop variable captures one shared variable or one per iteration depending on that line.
 
 Goroutine ownership, channel direction and closure, context cancellation, error identity and wrapping, resource lifetime, synchronization, serialization, and compatibility at each boundary are behavioral contracts. A goroutine without an explicit completion and cancellation path has no owner that can stop it. Go interfaces belong at consumer boundaries; one introduced merely to wrap a single concrete implementation adds indirection without a consumer. Control flow and ownership run through every goroutine from creation to termination, every channel closer, select behavior, context propagation, lock order, atomic use, deferred cleanup, and loop-variable or closure capture.
 

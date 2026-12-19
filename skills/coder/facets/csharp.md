@@ -17,7 +17,7 @@ x-claim-provenance:
   source: https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/introduction-to-linq-queries
 ---
 
-C# code compiles under a language version that defaults from the target framework — moving a project from .NET 6 to .NET 9 moves it from C# 10 to C# 13 — and a version newer than the target framework's default is unsupported. `LangVersion` set to `latest` follows whichever compiler is installed, so the same source can build differently on different machines. The nullable context, analyzer rules, and conditional symbols decide the remaining diagnostics.
+C# code compiles under a language version that defaults from the target framework, so moving a project to a newer target framework moves it to a newer C# version, and a version newer than the target framework's default is unsupported. `LangVersion` set to `latest` follows whichever compiler is installed, so the same source can build differently on different machines. The nullable context, analyzer rules, and conditional symbols decide the remaining diagnostics.
 
 Nullable reference types are a compile-time feature only. Annotations and warnings change nothing at runtime, so nothing stops `null` from arriving through code compiled without the nullable context, reflection, or deserialization, and a `default` struct or a newly allocated array holds `null` in non-nullable references without a warning. Runtime validation at a boundary is therefore a separate contract from the annotations.
 

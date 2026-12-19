@@ -5,6 +5,7 @@ cues:
 goal: The requested capability or construct is withdrawn to the authorized degree, every affected surviving contract is reconciled, obsolete owned material is removed or deliberately retained for a stated compatibility reason, and current evidence establishes the resulting supported surface.
 knowledge:
 - authorized-software-surface
+- allowances
 - project-grounding
 - change-baseline
 guides:
@@ -38,7 +39,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - change-descriptions

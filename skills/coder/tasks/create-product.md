@@ -6,6 +6,7 @@ cues:
 goal: The bounded product the requester authorized exists in its destination, satisfies its accepted user-visible and operational criteria, and has current evidence for its delivered paths, with the remaining product boundary explicit.
 knowledge:
 - authorized-software-surface
+- allowances
 - project-grounding
 - change-baseline
 guides:
@@ -39,7 +40,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - change-descriptions

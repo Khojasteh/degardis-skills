@@ -5,6 +5,7 @@ cues:
 goal: The authorized project documentation states the requested software behavior or procedure from established sources of truth, reaches its intended reader, passes evidence sensitive to the reader path, and leaves executable software, including the text it displays or emits, and operational state unchanged.
 knowledge:
 - authorized-software-surface
+- allowances
 - project-grounding
 guides:
 - documentation-work
@@ -18,7 +19,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - change-descriptions

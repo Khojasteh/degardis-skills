@@ -6,6 +6,8 @@ cues:
 goal: A decision-ready plan connects the requested outcome to the available starting state, ordered implementation units, verification evidence, open decisions, and explicit blockers, sizes its units when the request asks what the work would take, is delivered in the response or as the plan document the request asks for, and leaves every other project file unchanged.
 knowledge:
 - authorized-software-surface
+- report-task-limits
+- allowances
 - project-grounding
 - change-baseline
 guides:
@@ -40,7 +42,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 - work-slicing
@@ -61,7 +62,7 @@ handoffs:
 
 A plan request asks for decisions and sequence, not speculative edits or a patch.
 
-Establish the requested observable outcome, the available starting state that bears on it, the authorized surface or destination, and the facts still open. Inspect code, configuration, tests, history, platform constraints, and available tooling until every design-driving question is settled or stands as an explicit decision or blocker. The plan request authorizes running a command whose effects stay confined to disposable output, and any other effect needs authority of its own.
+Establish the requested observable outcome, the available starting state that bears on it, the authorized surface or destination, and the facts still open. Inspect code, configuration, tests, history, platform constraints, and available tooling until every design-driving question is settled or stands as an explicit decision or blocker. The plan request authorizes running a command to settle such a question.
 
 Put the requester-owned choices the investigation leaves open to the requester together before settling the design, even those the plan could carry: a requester asked nothing can take the plan as settled and pass it on unread, so settling the design is not independent work for these choices to wait behind. Offer to leave each one open for the plan to carry at the work units it governs, except one without which no plan can be written. Put the choices that surface only during design the same way before the plan is delivered, and any the design cannot proceed without as soon as it surfaces.
 

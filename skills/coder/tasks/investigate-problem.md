@@ -5,6 +5,7 @@ cues:
 goal: The reported symptom has a supported causal explanation at the first demonstrated divergence, or a bounded account of what remains unknown and the evidence needed next, with no project source changed.
 knowledge:
 - authorized-software-surface
+- report-task-limits
 - project-grounding
 guides:
 - user-interface-work
@@ -26,7 +27,6 @@ guides:
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
 - algorithmic-and-numeric-correctness
-- commands-and-tooling
 - workspace-integrity
 - version-control
 handoffs:
@@ -40,7 +40,7 @@ handoffs:
 
 Do not treat a successful workaround as proof of cause.
 
-Define the reproduction first, as [[guide:failure-investigation]] describes it. Start from supplied failures and existing artifacts, then search for the symbols and boundaries they name. Read the implicated path before broadening the search. Run a focused reproduction only when it is safe and can distinguish competing explanations; the request for the cause authorizes one whose effects stay confined to disposable output, and any other effect needs authority of its own.
+Define the reproduction first, as [[guide:failure-investigation]] describes it. Start from supplied failures and existing artifacts, then search for the symbols and boundaries they name. Read the implicated path before broadening the search. Run a focused reproduction only when it is safe and can distinguish competing explanations; the request for the cause authorizes one.
 
 Trace the symptom to the first state or decision that departs from the established contract, and report the cause at the layer where that departure occurs.
 

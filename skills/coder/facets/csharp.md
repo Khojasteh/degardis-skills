@@ -6,7 +6,6 @@ guides:
 x-claim-provenance:
 - claim: The default C# language version follows the target framework (for example .NET 6 to C# 10 and .NET 9 to C# 13), a version newer than the target framework's default is unsupported, and LangVersion latest follows the installed compiler and can differ between machines.
   source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/configure-language-version
-  scope: .NET 5 and later; page dated 2026-01-16.
 - claim: Nullable reference types are entirely a compile-time feature that leaves runtime behavior unchanged, and default structs and new arrays can hold null in non-nullable references without a warning.
   source: https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types
 - claim: An exception from a Task-returning async method is stored in the task and rethrown when awaited, while callers cannot catch exceptions from async void methods, which are meant for event handlers.

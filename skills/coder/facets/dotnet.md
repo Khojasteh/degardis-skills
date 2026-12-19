@@ -4,7 +4,6 @@ category: Runtime and platform
 x-claim-provenance:
 - claim: The CLI searches for global.json from the current working directory and MSBuild's SDK resolver from the solution or project directory, both upward through ancestors; without global.json the highest installed SDK is used; a specified version without rollForward uses the patch policy; the documentation recommends rollForward disable when package lock files are used.
   source: https://learn.microsoft.com/en-us/dotnet/core/tools/global-json
-  scope: .NET Core 3.1 SDK and later; page dated 2026-03-05.
 - claim: Under central package management a PackageReference takes its version from the nearest Directory.Packages.props, VersionOverride takes precedence, and transitive pinning promotes a transitive package to an explicit dependency in a packed library.
   source: https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management
 - claim: Trim warnings indicate code that may change behavior or crash after trimming, a trimmed app should produce no trim warnings, and pragma or SuppressMessage suppressions are not seen by the trimmer.

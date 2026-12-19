@@ -8,7 +8,6 @@ x-claim-provenance:
   source: https://testng.org/documentation.html
 - claim: TestNG Assert.assertThrows checks a runnable for an exception type, while Assert.expectThrows also returns the exception.
   source: https://javadoc.io/static/org.testng/testng/7.12.0/org/testng/Assert.html
-  scope: TestNG 7.12.0 API documentation; both methods are documented as available since 6.9.5.
 ---
 
 TestNG supplies parameterized cases through `@Test(dataProvider=...)` with a `@DataProvider`, and lifecycle hooks such as `@BeforeMethod`, `@AfterMethod`, `@BeforeClass`, and `@BeforeSuite`; JUnit's `@BeforeEach` is not a TestNG hook. `expectedExceptions` describes a failure expected from the whole test method, while supported TestNG versions provide `Assert.assertThrows` and `Assert.expectThrows` for a scoped throwing operation, the latter returning the exception.

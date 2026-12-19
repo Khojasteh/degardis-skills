@@ -6,12 +6,10 @@ guides:
 x-claim-provenance:
 - claim: C++17 mode is GCC's default from GCC 11 through GCC 15, and C++20 mode is the default since GCC 16; other dialects are selected with -std.
   source: https://gcc.gnu.org/projects/cxx-status.html
-  scope: Page read 2026-09.
 - claim: Since GCC 5.1, libstdc++ has a new library ABI with new implementations of std::string and std::list, selected by _GLIBCXX_USE_CXX11_ABI, whose default value of 1 activates the new ABI; linker errors about undefined references involving std::__cxx11 or [abi:cxx11] indicate object files compiled with different values of the macro.
   source: https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_dual_abi.html
 - claim: Binaries from the MSVC build tools of Visual Studio 2015 and later (v140 through v145) are binary-compatible, provided the linker is at least as recent as the most recent build tools used for any input and the Redistributable is at least as new as the latest build tools used by any component; objects compiled with /GL or linked with /LTCG must use exactly the same build tools for compile and final link.
   source: https://learn.microsoft.com/en-us/cpp/porting/binary-compat-2015-2017
-  scope: Page dated 2025-10-29.
 ---
 
 C++ interface changes are bound by ownership, lifetime, value category, exception guarantee, template constraints, concurrency, serialization, and source/ABI compatibility contracts. The configured language standard, compiler, standard library, build modes, and feature flags decide which library types and language features are available, and a project that does not pin its standard inherits the compiler's default: the default standard differs between versions of one compiler, so a compiler upgrade alone can change which rules apply. RAII, value semantics, scoped synchronization, and non-owning views fit where their lifetimes are provable.

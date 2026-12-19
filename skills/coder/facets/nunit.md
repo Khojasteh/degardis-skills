@@ -12,7 +12,6 @@ x-claim-provenance:
   source: https://docs.nunit.org/articles/nunit/running-tests/Console-Command-Line.html
 - claim: dotnet test --filter FullyQualifiedName~value selects NUnit tests whose fully qualified name contains the value, and NUnit supports the FullyQualifiedName, Name, Priority, TestCategory, Category, and Property filter properties.
   source: https://learn.microsoft.com/en-us/dotnet/core/testing/selective-unit-tests
-  scope: Page dated 2026-07-22.
 ---
 
 NUnit defines `[Test]`, `[TestCase]`, `[TestCaseSource]`, `[Values]`, and `[Combinatorial]` for cases and `[SetUp]`, `[TearDown]`, `[OneTimeSetUp]`, and `[OneTimeTearDown]` for lifecycle. These attributes are NUnit's own: other .NET frameworks do not define the same set, and xUnit's fixture interfaces are not NUnit lifecycle constructs. Its constraint model asserts through `Assert.That`, expected failures are expressed with `Throws.TypeOf<T>()` or `Assert.ThrowsAsync<T>`, and `Assert.Multiple` groups related checks when later assertions stay informative.

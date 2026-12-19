@@ -4,7 +4,6 @@ category: Framework and library
 x-claim-provenance:
 - claim: Zoneless change detection is the default in Angular v21 and later; Angular relies on notifications from core APIs to decide when to run change detection — ChangeDetectorRef.markForCheck (called automatically by AsyncPipe), ComponentRef.setInput, updating a signal read in a template, bound host or template listener callbacks, and attaching a view marked dirty by one of these — and with zoneless enabled NgZone.onMicrotaskEmpty, onUnstable, and onStable never emit and NgZone.isStable is always true.
   source: https://angular.dev/guide/zoneless
-  scope: Angular v21 and later; page read 2026-09 from the v22 documentation.
 - claim: An update across multiple major versions is performed one major version at a time, and deprecated APIs are removed only in major releases.
   source: https://angular.dev/reference/releases
 - claim: Basic template type-checking mode validates only top-level template expressions and does not check embedded views such as *ngIf and *ngFor; full mode (fullTemplateTypeCheck) checks embedded views and pipe return types; strict mode (strictTemplates) adds input binding assignability, strictNullChecks in templates, generic inference, and $event and DOM reference types.

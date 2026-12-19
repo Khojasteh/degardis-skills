@@ -8,7 +8,6 @@ x-claim-provenance:
   source: https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html
 - claim: The value of errno is defined only after a call to a function explicitly stated to set it, no function sets errno to 0, and errno should be examined only when a function's return value indicates it is valid.
   source: https://pubs.opengroup.org/onlinepubs/9799919799/functions/errno.html
-  scope: POSIX.1-2024.
 ---
 
 Interface changes in C are bound by contracts for pointer ownership, object lifetime, buffer sizes, integer ranges, error reporting, callback lifetime, thread safety, allocation and cleanup, linkage, and source or binary compatibility. The language standard, compilers, architectures, optimization modes, and conditional configurations in use are established from project evidence, and library, atomic, and diagnostic facilities exist only where those configured targets provide them.

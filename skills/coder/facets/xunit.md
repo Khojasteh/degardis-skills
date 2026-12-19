@@ -7,7 +7,7 @@ x-claim-provenance:
   scope: xUnit.net v3 with Microsoft Testing Platform.
 - claim: xUnit.net v3 4.0 adds parallel mode all, in which tests can run concurrently regardless of collection, and adds corresponding runner parallel-mode controls.
   source: https://xunit.net/docs/running-tests-in-parallel
-  scope: xUnit.net v3 runner 4.0 parallel-mode behavior.
+  scope: xUnit.net v3 runner parallel-mode behavior.
 ---
 
 In xUnit.net, `[Fact]` denotes a single case, while `[Theory]` with `[InlineData]`, `[MemberData]`, or `[ClassData]` supplies parameterized cases. `Assert.Throws<T>` and `Assert.ThrowsAsync<T>` return the captured exception, so assertions can examine the exception rather than only the fact that one was raised. Setup, teardown, fixture, shared-context, and cancellation hooks vary by major version, and the resolved version's contract together with the project's existing tests establishes which forms are available. Asynchronous cleanup and timeout cancellation use hooks exposed by the resolved framework and runner; cancellation signals can propagate into code under test where the called APIs accept them, and cleanup remains part of the observable failure and timeout contract.

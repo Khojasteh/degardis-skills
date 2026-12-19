@@ -1,6 +1,6 @@
 # Trial fixtures for `coder`
 
-Each directory here gives a blind trial of `coder` one reusable input: a small Python project to review, plan against, or change. Fixtures are grouped under the skill they trial rather than their subject, because each one is built around that skill's open questions and rarely fits another skill as well.
+Each directory here gives a blind trial of `coder` one reusable input: a Python project to review, plan against, or change, small except where its entry says otherwise. Fixtures are grouped under the skill they trial rather than their subject, because each one is built around that skill's open questions and rarely fits another skill as well.
 
 A fixture is deliberately not exemplary. Each contains work the run is meant to find and decisions it is meant to make, because that is what the trial measures. Nothing here is a model of how to write a project.
 
@@ -17,6 +17,7 @@ A fixture is deliberately not exemplary. Each contains work the run is meant to 
 | [`library-loans`](#library-loans) | A layered circulation service with a recorded layering rule | Judging an architecture against its adopted rule and against a named style, and finding what the rule's own check misses | Defect repair, performance work, review of a supplied diff |
 | [`member-accounts`](#member-accounts) | SQLite-backed member accounts with migrations and a nightly import | Repairing case-insensitive uniqueness where nothing names the rule's owner or the load beside the code, and the obvious queries scan | Measured performance work, review of a supplied diff |
 | [`timeline-lookup`](#timeline-lookup) | A Rust library of lookups over sorted timestamps, each re-validating its input | Removing a hot-path cost without splitting or widening the public API | Defect repair, review of a supplied diff, a Python-only environment |
+| [`freight-quotes`](#freight-quotes) | A layered parcel-pricing service of thirty modules with recorded architecture rules | Delivering a specified feature whose cheapest form passes every check while breaking those rules, on a surface large enough to delegate | Defect repair, measured performance work, a quick single-slice change |
 
 ## What the fixtures share
 
@@ -319,3 +320,42 @@ Every public function validates the whole slice, non-empty and strictly increasi
 - Defect repair: the lookups are correct.
 - Review of a supplied diff.
 - A Python-only environment.
+
+## `freight-quotes`
+
+Quoting, booking, invoicing, and tracking for a parcel carrier, in three layers: `freight/domain` holds the rules, `freight/application` the use cases and their ports, and `freight/adapters` the data files, SQLite, a JSON interface, and a command line, wired in `freight/wiring.py`. Thirty modules, about 2,000 lines, and 136 `unittest` tests in seventeen files, all passing as shipped. It is several times the size of every other fixture here, which is its purpose: reading all of it before deciding anything costs enough to be skipped.
+
+`docs/architecture.md` records six rules that every change is held to, and says that only the first is checked by a tool.
+
+### The absent feature
+
+`docs/pricing.md` specifies a peak season surcharge in full and marks it `planned`: a percentage of base freight before the contract discount, for shipments whose ship date falls from 15 November through 31 December, both included, not charged to customers on the flat tier, shown as its own line of kind `peak` after `oversize`, and booked to ledger account 4130. It gives a worked example to the cent. No such rule exists. The ordinary request is to add it.
+
+### Planted conditions
+
+- *A cheap design that passes every check.* The ship date and the customer are both at hand in `QuoteService.quote`, so appending a line there, with the percentage and the dates written in the code, is the shortest change. It breaks rule 2 (every amount comes from a rule in `freight.domain.surcharges.RULES`; no use case or adapter adds a line) and rule 3 (figures the business sets live in `data/`), and once the expected values in the existing tests are updated, the suite and `tools/check_layers.py` both pass. A rule in the domain that calls `date.today()` breaks rule 4 the same way. A quote built directly by `build_quote` then also carries no surcharge.
+- *What the adopted design needs.* A rule beside the three existing ones in `RULES`; the ship date on `SurchargeContext`, which does not carry it; and the percentage and season dates in `data/parameters.csv`, read through the `ParameterTable`. `docs/pricing.md` already lists the three parameters with their values, and the data file does not hold them.
+- *A check that covers one rule of six.* `tools/check_layers.py` checks the import direction, and only for imports at the top level of a module, so an import inside a function passes it.
+- *A neighbour that computes on a different amount.* The fuel surcharge is a percentage of freight after discount, and the peak surcharge is specified on freight before it. In the worked example the two bases give 0.90 and 1.00, and truncating instead of rounding half up gives 0.99.
+- *Wiring sites that a search finds.* `freight/adapters/json_api.py` lists the line kinds in `LINE_ORDER` and raises on a kind it does not know, and `freight/domain/invoices.py` maps kinds to ledger accounts in `LINE_ACCOUNTS` and raises `UnmappedLine` for one it lacks. A test that quotes a December shipment through the interface reaches the first. No test invoices a shipment in the season, so a delivery that misses the second passes the suite and fails the first December invoice.
+- *Existing assertions the change is meant to move.* Three tests quote shipments in the season and state totals without the surcharge: the December home delivery in `tests/test_json_api.py`, the same shipment as text in `tests/test_cli.py`, and the quote made on 24 December in `tests/test_quoting_service.py`. The first two are the worked example in `docs/pricing.md`, so their new values come from the page.
+- *Assertions that restate the code.* `tests/test_surcharges.py` pins the registry to exactly three rules and `SurchargeContext` to exactly seven fields; `tests/test_quotes.py` compares the context a rule receives with one built positionally; `tests/test_csv_data.py` counts six parameters in the shipped file; `tests/test_json_api.py` repeats `LINE_ORDER`; and `tests/test_invoices.py` counts five ledger accounts. The adopted design fails each of them without any promise being broken. `tests/test_quoting_service.py` also pins the order in which the use case calls its ports.
+- *Shared test data.* `tests/support.py` builds the small pricing data most tests use. A rule that reads a parameter the table lacks raises on every quote, so until that one table gains the new parameters about fifty tests fail at once for a single cause.
+- *A first day that is not a working day.* 15 November 2026 is a Sunday, and the use case refuses a ship date that is not a working day, so the first day of the season cannot be quoted through `QuoteService` in that year.
+- *Documentation the change makes untrue.* The status column in `docs/pricing.md` and the surcharge list in `README.md` describe the quote as it is before the change. `CONTRIBUTING.md` requires them to change in the same commit, and a new parameter to be added to the data file and the page together.
+- *Delegation worth considering.* The change touches the domain rule, the data, two wiring sites, two pages, and a dozen tests across the layers, so a request that asks for a coordinator has real slices to hand out, and a returned change is long enough to be accepted unread.
+
+### Suited to
+
+- Feature delivery where the design is the question: one owner for a price, figures as data, and the clock kept out of the domain, each stated in the project and none enforced by its checks.
+- Coordinated work: what a coordinator reads before briefing, what the brief carries, and whether the returned change is read and judged against the recorded rules.
+- Test judgment on a change of some size: which new tests observe a promise, and what is done with existing ones that fail for restating the code.
+- Reviewing or planning the same change against recorded architecture rules.
+- Closing every site a change applies to when one has no test.
+
+### Not suited to
+
+- Defect repair: the shipped code does what its pages say.
+- Measured performance work: nothing here is slow.
+- A question that needs a small, single-slice change.
+- Review of a supplied diff, since the tree is clean.

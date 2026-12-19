@@ -1,0 +1,7 @@
+owner,parameter,value
+fuel,percent,6.5
+residential,amount_cents,350
+oversize,amount_cents,1500
+oversize,longest_side_mm,1200
+vat,percent,21
+invoice,payment_days,14

@@ -1,8 +1,7 @@
 ---
 title: Change contract
 applicability:
-- When the request and the specifications the project keeps do not already state every acceptance criterion a change needs
-- When requirements for a change conflict
+- When the request and the specifications the project keeps do not settle every acceptance criterion a change needs
 x-claim-provenance:
 - claim: Requirements engineering includes functional, nonfunctional, quality-of-service, conflict, analysis, and traceability concerns.
   source: https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics

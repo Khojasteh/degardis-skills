@@ -10,7 +10,7 @@ x-claim-provenance:
   source: https://docs.junit.org/current/api/org.junit.jupiter.api/org/junit/jupiter/api/MethodOrderer.Random.html
 ---
 
-JUnit's annotation and lifecycle semantics depend on the configured API and engine. Jupiter has its own lifecycle, parameterized-test, nesting, timeout, and temporary-directory APIs, while JUnit 4 has distinct lifecycle, runner, rule, and expected-exception forms. JUnit 4 and Jupiter tests can both remain discoverable when the Vintage engine, which exists as a temporary migration aid, or another bridge is configured, so which tests are discovered depends on the actual engine set rather than on the annotations in the source.
+JUnit's annotation and lifecycle semantics depend on the configured API and engine. Jupiter has its own lifecycle, parameterized-test, nesting, timeout, and temporary-directory APIs, while JUnit 4 has distinct lifecycle, runner, rule, and expected-exception forms. JUnit 4 and Jupiter tests can both remain discoverable when the Vintage engine or another bridge is configured, so which tests are discovered depends on the actual engine set rather than on the annotations in the source.
 
 Where the configured assertion API returns the thrown exception, that object can carry further assertions. Named parameterized cases and grouped assertions identify failures better when later checks stay informative after an earlier one fails.
 

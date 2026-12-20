@@ -22,7 +22,7 @@ Establish the repository's state under [[guide:version-control]] before acting: 
 
 Record one coherent change in each commit. Where the work mixes independent changes, separate them when the request or the project's conventions call for it, and otherwise say that the commit holds more than one. Write each message, title, and description under [[guide:change-descriptions]], claiming only what the evidence in hand shows: where the work was not verified in this run, its record does not say it was.
 
-To merge or rebase, establish what each side intended and resolve each conflict so that both contracts hold, then verify the result with the project's adopted check for what both sides touched, classifying a failure under [[guide:test-failures]] before changing anything in response. A hook or required check that fails is a result to classify, never to bypass.
+To merge or rebase, establish what each side intended and resolve each conflict so that both contracts hold, then verify the result with the project's adopted check for what both sides touched; when [[guide:test-failures]] applies, classify the result under it before changing anything in response. A hook or required check that fails is a result to classify, never to bypass.
 
 Before a step that rewrites history others may hold, or that cannot be undone from this workspace, state what it will discard, and take it only when the request asks for that step.
 

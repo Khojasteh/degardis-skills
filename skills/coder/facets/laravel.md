@@ -10,7 +10,7 @@ x-claim-provenance:
   source: https://laravel.com/docs/11.x/upgrade
 ---
 
-The configured Laravel and PHP versions, service providers, container bindings, middleware, authentication guards, queues, cache, database, filesystem, scheduler, and deployment process define the Laravel environment. Route and middleware order, binding scope, validation, authorization policies, Eloquent and transaction behavior, events and listeners, queued-job ownership, serialization, migrations, and configuration caching are behavioral contracts.
+The configured Laravel and PHP versions, service providers, container bindings, middleware, authentication guards, queues, cache, database, filesystem, scheduler, and deployment process define the Laravel environment. Route and middleware order, public routes, binding scope, validation, authorization policies, Eloquent and transaction behavior, stored data, events and listeners, queued-job ownership, queue compatibility, serialization, migrations, deployment order, and configuration caching are behavioral contracts.
 
 Configuration caching changes what code reads. Once `config:cache` has run, Laravel no longer loads `.env`, so `env()` called anywhere outside the configuration files returns only variables set in the real environment, or its default, in a cached production deployment while it works in development.
 
@@ -25,4 +25,4 @@ Code is also referenced indirectly, through:
 - queue names and configuration and environment keys
 - migrations, Blade templates, and commands
 
-Evidence comes from the narrowest container, HTTP, queue, command, or database boundary that preserves the behavior, with application state, database transactions, cache, filesystem, clock, queues, and events isolated between cases. Behavioral evidence covers allowed and denied authorization, validation, query shape, transaction rollback, migration paths, job retry and idempotency, serialization, scheduler ownership, and cleanup. Configured production caches and worker modes change resolution and are runtime evidence where they apply, and a change must preserve public routes, stored data, queue compatibility, and deployment order unless altering them is part of its requested outcome.
+Evidence comes from the narrowest container, HTTP, queue, command, or database boundary that preserves the behavior, with application state, database transactions, cache, filesystem, clock, queues, and events isolated between cases. Behavioral evidence covers authorization, validation, query shape, transaction rollback, migration paths, job retry and idempotency, serialization, scheduler ownership, and cleanup. Configured production caches and worker modes change resolution and are runtime evidence where they apply.

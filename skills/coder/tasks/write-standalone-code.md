@@ -9,6 +9,7 @@ guides:
 - requester-supplied-material
 - technology-freshness
 - identifier-naming
+- source-comments
 - test-design
 - value-boundaries
 - data-and-state

@@ -2,7 +2,7 @@
 title: Create a new software product
 cues:
 - a new software product should be built
-- software should be built in an empty or starter destination
+- a software project should be built in an empty or starter destination
 goal: The bounded product the requester authorized exists in its destination, satisfies its accepted user-visible and operational criteria, and has current evidence for its delivered paths, with the remaining product boundary explicit.
 knowledge:
 - authorized-software-surface
@@ -19,6 +19,7 @@ guides:
 - change-sites
 - design-integrity
 - design-selection
+- abstraction-boundaries
 - structural-cost
 - structural-transformations
 - technology-change

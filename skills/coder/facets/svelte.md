@@ -1,7 +1,6 @@
 ---
 title: Svelte
 category: Framework and library
-description: Svelte compiler-driven components and reactivity; include SvelteKit only when its routing and server features are configured.
 x-claim-provenance:
 - claim: "Svelte 5 reactivity uses runes, with $state replacing reactive let declarations, $derived and $effect replacing $: statements, and $props replacing export let; on:click directives become onclick properties and createEventDispatcher is deprecated in favor of callback props; legacy Svelte 4 syntax still works in components not using runes mode."
   source: https://svelte.dev/docs/svelte/v5-migration-guide

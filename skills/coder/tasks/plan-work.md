@@ -19,6 +19,7 @@ guides:
 - change-sites
 - design-integrity
 - design-selection
+- abstraction-boundaries
 - structural-cost
 - structural-transformations
 - removal-and-compatibility

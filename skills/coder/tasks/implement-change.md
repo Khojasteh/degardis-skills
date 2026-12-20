@@ -18,6 +18,7 @@ guides:
 - change-sites
 - design-integrity
 - design-selection
+- abstraction-boundaries
 - structural-cost
 - structural-transformations
 - removal-and-compatibility
@@ -56,8 +57,8 @@ This task owns a requested change to an existing software project, whether or no
 
 Before editing, establish the observable outcome, acceptance evidence, authorized write surface, adopted tools, current behavior, existing workspace changes, and every affected public, persisted, security, or operational boundary, working out the acceptance criteria under [[guide:change-contract]] when it applies. Diagnose a reported defect to a demonstrated cause under [[guide:failure-investigation]], and plan its correction under [[guide:defect-repair]]. When the request leaves this work to find the defects it fixes, admit each candidate under [[principle:finding-evidence]] before editing for it, and change nothing for a candidate that fails it. For an addition, migration, or restructuring, establish the consumers and behavior that must remain, and follow what the change alters to everything resting on it under [[guide:change-scope]] when it applies.
 
-Settle every material design choice before editing, under [[guide:design-integrity]] and [[guide:design-selection]] when they apply. Then make the change in the project's own style under [[guide:code-style]], naming what it introduces under [[guide:identifier-naming]], and splitting large work into independently verifiable units under [[guide:work-slicing]].
+Settle every material design choice before editing, under [[guide:design-integrity]] and [[guide:design-selection]] when they apply. Then make the change in the project's own style under [[guide:code-style]], naming what it introduces under [[guide:identifier-naming]], and slicing the work under [[guide:work-slicing]] when it applies.
 
-Verify each unit, and then the combined change, against its acceptance criteria. A test the work adds or revises follows [[guide:test-design]], and a test that fails is classified under [[guide:test-failures]] before anything changes in response. Bring documents and comments the change made untrue back into line under [[guide:documentation-work]] and [[guide:source-comments]]. After those checks pass, and before reporting the change complete, hold the combined change to every check this page lists for a finished change.
+Verify each unit, and then the combined change, against its acceptance criteria. When they apply, follow [[guide:test-design]] for the tests this work touches, and classify a test result under [[guide:test-failures]] before anything changes in response to it. Bring documents and comments the change made untrue back into line under [[guide:documentation-work]] and [[guide:source-comments]]. After those checks pass, and before reporting the change complete, hold the combined change to every check this page lists for a finished change.
 
 Report the behavior or project state now delivered, any premises the change retired and how the material resting on each was reconciled, the decisive verification, and any action the reader must take. Put blockers, compatibility breaks, migrations, security effects, skipped material checks, and residual risks beside the claim they qualify.

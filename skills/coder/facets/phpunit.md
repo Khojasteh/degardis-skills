@@ -8,6 +8,6 @@ x-claim-provenance:
   source: https://docs.phpunit.de/en/12.0/textui.html
 ---
 
-Which attributes, doc-comment metadata, configuration, and deprecations PHPUnit accepts depends on the installed major version and the surrounding project convention, not on an informal age label such as `modern`. Lifecycle, data-provider, grouping, process-isolation, mock, stub, and exception APIs likewise vary by the resolved version, and stable data-row names keep parameterized failures identifiable.
+Which attributes, doc-comment metadata, configuration, and deprecations PHPUnit accepts depends on the resolved major version and the surrounding project convention, not on an informal age label such as `modern`. Lifecycle, data-provider, grouping, process-isolation, mock, stub, and exception APIs likewise vary by the resolved version, and stable data-row names keep parameterized failures identifiable.
 
-A configured random order and its recorded seed can reproduce order dependence. The interference behind it is leaked static, global, database, container, clock, or filesystem state. Selecting a class, method, group, or file depends on the syntax the installed runner supports.
+A configured random order and its recorded seed can reproduce order dependence. The interference behind it is leaked static, global, database, container, clock, or filesystem state. Selecting a class, method, group, or file depends on the syntax the resolved runner supports.

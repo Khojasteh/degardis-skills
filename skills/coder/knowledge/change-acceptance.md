@@ -3,7 +3,7 @@ kind: guidance
 title: What a finished change is held to
 ---
 
-A change is finished only when it passes every check below. They are read against the final diff and its evidence, as a whole and including increments already reported complete to earlier requests, by whoever answers for the change: the agent reporting it complete reads the diff itself, including every part another agent wrote, and a review applies the same checks to the change it was given. Checks that tools run establish the behavior they exercise, not these.
+A change is finished only when it passes every check below. They are read against the final diff and its evidence, as a whole and including increments already reported complete to earlier requests, by whoever answers for the change: the agent reporting it complete reads the whole diff itself, whoever wrote it, and a review applies the same checks to the change it was given. Checks that tools run establish the behavior they exercise, not these.
 
 - **Contract:** every acceptance criterion has decisive current evidence or is reported unverified beside the missing check.
 - **In place:** what an existing surface already did was changed in that surface, with no second surface beside it.

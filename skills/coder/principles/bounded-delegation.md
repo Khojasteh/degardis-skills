@@ -13,7 +13,7 @@ Delegate only a slice that is all three:
 
 - **Bounded:** it names what it covers and excludes in checkable terms.
 - **Authorized:** the worker may read and change everything the slice needs, and knows what it may not do.
-- **Disjoint:** no two live slices mutate the same material, and the coordinator does not touch a live unit's mutation surface or treat its partial state as settled. A unit stays live until its stop is observed.
+- **Disjoint:** no two live slices mutate the same material, and the coordinator does not touch a live unit's mutation surface or treat its partial state as settled. A unit stays live until its stop is observed. Working state is material too: some hosts run a delegate in the coordinator's session, where it finds the same session-scoped store or scratch location, so a delegate whose guidance has it keep records there can overwrite the coordinator's or another unit's. Unless the host establishes that each instance's working state is its own, give each unit a working-state location that neither the coordinator nor any other unit writes.
 
 Replication is different from shared mutation. Multiple observers may inspect one fixed surface only when the question genuinely varies by observer, all units are read-only, each judges independently without seeing the others' conclusions, and synthesis occurs once after every observer has returned or observably stopped.
 

@@ -11,6 +11,7 @@ guides:
 - identifier-naming
 - source-comments
 - test-design
+- experiment-design
 - value-boundaries
 - data-and-state
 - concurrency-and-resources

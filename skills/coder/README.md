@@ -1,10 +1,10 @@
 # Coder
 
-**Version:** `1.8.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
+**Version:** `2.0.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
 
 Guide your coding agent through software work, with evidence you can check.
 
-Coder guides an agent through the decisions that make software work succeed. The agent learns what result you really need, finds the contract the software must keep, stays inside the limits you set, and collects evidence that shows whether the result works. One skill covers the whole job: investigation, design, planning, implementation, review, documentation, verification, and measurement. An edited file is never treated as proof that the work is done.
+Coder guides an agent through the decisions that make software work succeed. The agent learns what result you really need, finds the contract the software must keep, stays inside the limits you set, and collects evidence that shows whether the result works. One skill covers the whole job: investigation, design, planning, implementation, review, documentation, verification, measurement, and recording the work in version control. It also covers a single function, query, or script that belongs to no project. An edited file is never treated as proof that the work is done.
 
 > [!CAUTION]
 > A skill is guidance, not a guarantee. Review the diff, evidence, and remaining risks before you rely on the result, especially for high-impact changes. An agent can misunderstand or skip guidance, and this skill can have defects or gaps.
@@ -14,24 +14,27 @@ Coder guides an agent through the decisions that make software work succeed. The
 A coding agent can write a convincing patch quickly. The harder part is making sure the patch solves the right problem, keeps working what must still work, and checks the behavior that could fail. Coder keeps those questions in front of the agent:
 
 - **A diagnosis comes before a fix.** For a defect, the agent first finds the expected behavior, reproduces the problem, and finds where things first go wrong. Only then does it edit anything.
+- **A fix restores the whole promise.** A defect breaks a promise your product makes, such as "totals are rounded to the cent". The agent repairs every place that breaks that promise, not only the one you reported. If it finds a different defect, it reports it. If one place needs a permission you haven't given, such as repairing stored data, it tells you that place is still open.
 - **The expected result comes from outside the code.** Requirements, interfaces, schemas, the software that uses the code, and meaningful tests decide what's correct. The code being questioned can't decide its own correct answer. So the agent never "fixes" a failing test by changing its expected value to match the code.
 - **A passing check proves only what it ran.** A successful build is no evidence for behavior it never ran. An earlier check doesn't prove that a later edit still works.
 - **A review finding comes with its evidence.** Each finding names the input that triggers it and where the behavior differs from the contract. It gives the expected and actual results and their effect on a user or system. It also says what the agent checked that could have proved it wrong. A structural problem names the future change it makes more expensive. A style preference isn't reported as a defect.
 - **A change is reviewed by how it should have been made.** A review holds a change to the same guidance the agent follows when it makes one, whoever wrote the change. A reason the change gives for its form, such as avoiding a breaking change, is checked, not taken on trust.
-- **A test must be useful.** The agent adds or changes a test in your project only when the test would catch a real contract violation or a regression. A changed file alone isn't a reason.
+- **A test must be useful.** The agent adds or changes a test in your project only when the test would catch a real contract violation or a regression. A changed file alone isn't a reason. A test must also keep passing when the code is reorganized and its users see no difference. If a change breaks a test that only repeats how the code was built, the agent doesn't just type in the new number. It repairs or removes that test and tells you.
 - **Tests don't reshape your code.** The agent doesn't add a hook, a parameter, or wider visibility to production code just so a test can reach in. It controls time, randomness, and dependencies through what your code and test tools already offer. If nothing reaches the behavior, it tells you what it couldn't verify and which production change would make it testable.
 - **A refactor keeps behavior.** It removes a named structural cost, such as one rule copied into three places. It keeps visible behavior and compatibility the same unless you ask for a change.
 - **Performance work starts with measurement.** Before optimizing, the agent decides the metric, a realistic workload, and a baseline. It finds where the cost really is, and it checks limits such as memory use or error rate. If you only ask for a measurement, it reports what it measured and the conditions it measured under. It doesn't invent a threshold to judge the result.
+- **An experiment is planned before it runs.** Some runs measure something or choose between options. Before one starts, the agent decides which result would change the decision and which cases the answer must cover. It tries a few small runs first, then sets a limit for the full run. If the result can't separate the options, it says so.
 - **Performance is what the work delivers for its cost.** The metric comes from what the users of the work get for what they spend, not only from what one call of the code costs. If a change can alter how much or how well the work delivers, the agent measures that too. It considers changes that make each piece of work cheaper and changes that make it deliver more, and it keeps everything your contract requires.
 - **A speedup must hold on other machines.** A gain measured on one computer can belong to that computer, not to the change. The agent keeps an optimization only when it works through a mechanism that carries to other machines, such as doing less work or allocating less memory, and that measure changed with the gain. It tunes for specific hardware or a specific runtime version only when you or your project establish that the software runs there.
 - **A claim about "all" needs a full search.** "All references updated" or "no callers affected" needs a search that also finds the less obvious cases, such as registrations, reflection, and generated code.
 - **A change is followed through the assumptions it drops.** A change can make an old assumption untrue, such as a unit, a default, or an ordering. Then the agent looks for the code, tests, fixtures, examples, and documentation built on that assumption, even where they don't mention the changed code. A test that still passes isn't proof that it's still right.
-- **Work across several requests is checked as one change.** Before it calls a change finished, the agent reviews everything it changed since the work began, including parts it reported done earlier. It judges the whole against what you need now, and it doesn't leave an old mechanism in place beside the one that replaced it.
+- **A change is finished only after a full check.** After its last edit, the agent reads everything that changed since the work began. This includes parts it reported done earlier and parts a helper agent wrote. It checks the whole against what you need now, the guidance that applies, and the rules your project records. A rule the change doesn't meet is fixed or reported. No temporary code stays, and no old mechanism stays beside the one that replaced it.
 - **Criteria come before the check.** When you ask whether something works, the agent decides what counts as a pass or a fail before it runs anything. A check it couldn't run is reported as unverified, never as passed.
 - **Your choices stay yours.** When a plan depends on a choice only you can make, the agent asks you before it decides the design. An example is how completely a migration should remove the old approach. The plan names any choice you left open. If you say to continue without questions, the agent picks the option the evidence supports best for a preference and tells you, so you can change it. It never assumes a permission.
 - **Allowing something isn't asking for it.** If you say breaking changes are acceptable, the agent may make one. It still considers what the break costs the code that calls yours, and it keeps a compatible design when that works just as well.
 - **A limited request stays limited.** Assessing, investigating, reviewing, explaining, designing, planning, verifying, or measuring leaves your source unchanged. A documentation task doesn't become a code change. The agent reports defects it finds instead of fixing them, and it waits for you to ask for follow-up work, such as applying a review's fixes. A report or plan you ask for as a file isn't committed unless you ask to keep it in the project.
-- **A command is judged by what it leaves behind.** When you ask the agent to investigate, explain, design, plan, verify, or measure, it may run commands that leave only temporary output. Examples are a new build folder or a test database it creates for the run. A command that writes to your files or a shared database, leaves a process running, calls a remote system, or costs money needs your approval. The kind of command doesn't matter.
+- **Each version-control step needs its own request.** Asking for a commit isn't asking for a push. The agent keeps unrelated changes, and anything that could hold a secret, out of the commit. It tells you what it left out. In a merge or rebase, it keeps what both sides intended.
+- **A command is judged by what it leaves behind.** When you ask the agent to investigate, explain, design, plan, verify, or measure, it may run commands that leave only temporary output. Examples are a new build folder or a test database it creates for the run. A command that writes to your files or a shared database, leaves a process running, calls a remote system, or costs money needs your approval. The kind of command doesn't matter. Before a command that may take long, the agent estimates its time and cost and sets a limit.
 
 You get a better handoff: a change you can review, evidence you can understand, and clear limits wherever the agent couldn't find an answer.
 
@@ -46,18 +49,20 @@ Coder also has guidance for the design decisions that make software easy or hard
 - **Abstractions only where they help.** Better names and existing boundaries come before a new layer. An interface comes from what its callers need. An extension point comes from alternatives your software actually supports. No factory, strategy, or wrapper is added just to fit a pattern. Code that only looks similar stays separate when the rules behind it can change separately.
 - **Code that fits your project.** In code your project keeps, the agent follows your required style rules and the code around the change, so new code looks familiar to its maintainers. It checks relevant tool suggestions, including ones a normal build may not show. It replaces familiar syntax only when your project is adopting a new form or you ask for one. Any syntax it uses must work in all supported language versions. Formatting follows your project's rules without unrelated restyling.
 - **Code built for its purpose, not only for this request.** Your request shows one use of the code. Unless the code exists for that one use alone, its names say what it is or does, not which task produced it. The cases it handles, its shape, and where it lives come from what it's for and every way it will be used. Before delivering, the agent checks the work against a use that differs from your request in exactly what the code claims to cover.
+- **Names that say what a thing is.** A name tells its reader what something is or does, in the words your project already uses. If a reader could guess wrong, such as seconds or milliseconds, the name says which. The agent doesn't rename something already in use only because it has a better name.
 - **New algorithms reasoned out, not guessed.** When no known method meets a requirement, the agent states what makes a result valid and looks for ideas in other fields too. It checks that a borrowed result really gives a way to compute the answer, and it tries to break each claim with a counterexample. It reports which guarantees the evidence supports and what is still open.
 - **Values that stay correct across boundaries.** When a value passes through configuration, serialization, templates, commands, protocols, or storage, the agent checks its type, spelling, defaults, missing values, and precision at each step. It verifies the value where it's finally used.
 - **Interfaces treated as behavior, not styling.** For user-interface work, the agent models the flow as states a user can reach, such as loading, empty, error, or permission denied. It reuses your design system and components instead of starting a second one. Appearance, interaction, semantics, and accessibility are separate claims. A screenshot doesn't prove keyboard or screen-reader behavior, and anything the agent couldn't observe in your environment is reported as unverified.
-- **Documentation written for a named reader.** Before writing, the agent decides who the reader is, what they want to do, and which kind of document helps them. Examples are a tutorial, a how-to guide, release notes, a runbook, a design proposal, or a decision record. Each definition, schema, or option list has one place, not copies on several pages. Every factual claim needs evidence from outside the documentation. Version-specific behavior matches the versions your project uses, and the agent checks the commands and examples a reader will run. API reference tells callers what they need without reading the code. A code comment says only what the code can't say.
-- **Commit messages that describe the change.** A commit message says what the change does and why, not how the agent got there. A pull request description tells reviewers what they need to judge the change, including what wasn't verified. The agent follows your project's message conventions and templates. It adds a sign-off or co-author line only where your project or your instructions ask for one and what it states is true.
+- **Documentation written for a named reader.** Before writing, the agent decides who the reader is, what they want to do, and which kind of document helps them. Examples are a tutorial, a how-to guide, release notes, a runbook, a design proposal, or a decision record. Each definition, schema, or option list has one place, not copies on several pages. Every factual claim needs evidence from outside the documentation. Version-specific behavior matches the versions your project uses, and the agent checks the commands and examples a reader will run. API reference tells callers what they need without reading the code. A code comment says only what the code can't say, and a reader can follow it from the files in the repository.
+- **Commit messages that describe the change.** A commit message says what the change does and why, not how the agent got there. A pull request description tells reviewers what they need to judge the change, including what wasn't verified. Both make sense without a link, another commit, or a file only the agent had. A speedup is given in a form that is true on other computers, such as a ratio. The agent follows your project's message conventions and templates. It adds a sign-off or co-author line only where your project or your instructions ask for one and what it states is true.
+- **Security controls stay on.** The agent doesn't turn off certificate checks, an authorization check, or a required review to make something work. If the work needs a control changed, it tells you what the change opens and to whom, and you decide. It keeps secrets out of code, version control, and logs. It uses proven cryptography and doesn't write its own.
 - **Risky areas get extra care.** Security boundaries, failure and cleanup paths, concurrency, stored data, interfaces other software depends on, and logs and metrics each have their own guidance. For example, changing code and applying a migration are separate actions. A new constraint isn't added until the existing data is shown to meet it.
 
 ## Guidance for your stack
 
-Coder adds guidance for the technology your project actually uses. It covers 25 languages, 19 frameworks and libraries, 5 runtimes and platforms, and 18 test frameworks. These include Python, TypeScript, Java, C#, Go, Rust, React, Django, Spring, ASP.NET Core, pytest, Jest, Playwright, and others.
+Coder adds guidance for the technology your project actually uses. It covers 25 languages, 22 frameworks and libraries, 6 runtimes and platforms, 18 test frameworks, and 4 infrastructure and delivery tools. These include Python, TypeScript, Java, C#, Go, Rust, React, Django, Spring, ASP.NET Core, pandas, PyTorch, pytest, Jest, Playwright, Docker, Kubernetes, Terraform, GitHub Actions, and others.
 
-The guidance knows about versions. For example, it knows that React 19 removed `ReactDOM.render` and that Python 3.13 removed standard-library modules such as `cgi` and `telnetlib`. It checks which versions your project uses before applying either rule.
+The guidance knows that behavior differs between versions. For example, it knows that a React upgrade can remove `ReactDOM.render`, and that a Python upgrade can remove standard-library modules such as `cgi` and `telnetlib`. The agent finds out which version your project uses, and that version decides what applies.
 
 For code documentation, it follows the conventions of your tool: Javadoc, KDoc, JSDoc and TSDoc, .NET XML comments, Python docstrings, Go doc comments, rustdoc, Swift DocC, and Doxygen.
 
@@ -65,7 +70,7 @@ For code documentation, it follows the conventions of your tool: Javadoc, KDoc, 
 
 - **Changing code isn't permission to operate.** Each of these needs your approval for that action and target: deploying, publishing, pushing or opening a pull request, repairing data, applying a schema, using privileged access, reading production systems, and spending money.
 - **A new dependency is your decision.** Before it adds one to an existing project, even one used only in development, the agent shows you what it would provide, the options, and what each would commit you to. It skips this only if you've already allowed it.
-- **It's built for software work.** Requests outside software engineering are outside its scope.
+- **It's built for work on code.** Deploying or operating software is outside its scope. So are programming questions that aren't about particular code, and requests outside software engineering.
 
 For the habits Coder shares with the rest of the collection, such as asking before crossing a limit and keeping sensitive material out of reports, see [what the skills are designed to do](../../docs/design-principles.md).
 
@@ -220,6 +225,15 @@ The install section of our README no longer matches what the setup script does.
 Update the guide so it describes the supported behavior.
 ```
 
+**Record finished work**
+
+```text
+Commit the changes in this branch, one commit for each independent change.
+Then open a pull request against main.
+```
+
+You get commits and a pull request that say what each change does and why. The report names what was left out and any check that wasn't run.
+
 ### Build something new
 
 **Start a small product**
@@ -230,6 +244,14 @@ Put it in tools/photo-rename/.
 ```
 
 You get a working product with a clear scope in that folder. It comes with evidence for its main paths and a list of what's not included.
+
+**Get one piece of code**
+
+```text
+Write a PostgreSQL query that returns the latest order for each customer.
+```
+
+You get the query, the assumptions it makes, and what the agent ran to check it. If the agent couldn't run it, it says so and gives you a check you can make.
 
 ## Get Coder
 

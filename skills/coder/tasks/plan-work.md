@@ -26,6 +26,7 @@ guides:
 - technology-change
 - implementation-modernization
 - work-slicing
+- identifier-naming
 - test-design
 - test-failures
 - experiment-design
@@ -33,6 +34,7 @@ guides:
 - documentation-work
 - source-comments
 - documentation-evidence
+- component-architecture
 - version-control
 - user-interface-work
 - interface-contracts

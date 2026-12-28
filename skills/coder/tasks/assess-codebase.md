@@ -20,6 +20,7 @@ guides:
 - technology-change
 - implementation-modernization
 - work-slicing
+- identifier-naming
 - test-design
 - test-failures
 - performance-evidence

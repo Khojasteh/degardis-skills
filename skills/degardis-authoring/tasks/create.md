@@ -18,6 +18,7 @@ knowledge:
 - skill-outcome
 - task-composition
 - child-discipline
+- source-repair
 guides:
 - effective-compiler
 - path-rehearsal

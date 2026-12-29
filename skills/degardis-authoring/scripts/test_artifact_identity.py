@@ -41,6 +41,20 @@ class MemoryEntry:
             yield self.content[offset:offset + self.chunk_size]
 
 
+class FailingStream(io.BytesIO):
+    """An archive that the system fails to read between two positions and reads elsewhere."""
+
+    def __init__(self, content, start, end):
+        super().__init__(content)
+        self.start, self.end = start, end
+
+    def read(self, size=-1):
+        position = self.tell()
+        if position < self.end and (size < 0 or position + size > self.start):
+            raise OSError(5, "Input/output error")
+        return super().read(size)
+
+
 class IdentityTests(unittest.TestCase):
     def setUp(self):
         self.scratch = tempfile.TemporaryDirectory(prefix="artifact-identity-test-")
@@ -63,7 +77,24 @@ class IdentityTests(unittest.TestCase):
         output = json.loads(result.stdout)
         self.assertIsNone(output["identity"])
         self.assertEqual(output["reason"], reason)
+        self.assertIn(b"Expected ", result.stderr)
         self.assertIn(b"Try:", result.stderr)
+        return result.stderr
+
+    def main_failure(self, path, **replaced):
+        output, errors = (io.TextIOWrapper(io.BytesIO(), encoding="utf-8") for _ in range(2))
+        with patch.dict(HELPER["main"].__globals__, replaced):
+            with redirect_stdout(output), redirect_stderr(errors):
+                status = HELPER["main"]([str(path)])
+        for stream in (output, errors):
+            stream.flush()
+            stream.seek(0)
+        result = json.loads(output.read())
+        self.assertEqual((status, result["identity"], result["reason"]), (4, None, "unreadable"))
+        message = errors.read()
+        self.assertIn("Expected ", message)
+        self.assertIn("Try:", message)
+        return message
 
     def folder(self, contents, name="folder"):
         folder = self.base / name
@@ -228,12 +259,13 @@ class IdentityTests(unittest.TestCase):
         output = self.success(self.archive([("a\\b", b"x")], creator=3), "--entries")
         self.assertEqual(output["names"], [{"name": "a\\b", "size": 1}])
 
-    def unicode_path_archive(self, stored, name, checksum=None, file="unicode-path.zip"):
+    def unicode_path_archive(self, stored, name, checksum=None, file="unicode-path.zip", creator=3):
         path = self.base / file
         checksum = zlib.crc32(stored.encode("ascii")) if checksum is None else checksum
         field = b"\x01" + struct.pack("<L", checksum) + name
         with zipfile.ZipFile(path, "w") as archive:
             info = zipfile.ZipInfo(stored)
+            info.create_system = creator
             info.extra = struct.pack("<HH", 0x5455, 1) + b"\0" + struct.pack("<HH", 0x7075, len(field)) + field
             archive.writestr(info, b"alpha")
         return path
@@ -248,6 +280,31 @@ class IdentityTests(unittest.TestCase):
         empty = zipfile.ZipInfo("x")
         empty.extra = struct.pack("<HHBL", 0x7075, 5, 1, zlib.crc32(b"x"))
         self.assertIsNone(HELPER["unicode_path"](empty))
+
+    def store_code_page_437_name(self, path):
+        """Give the entry stored as vorlage-_.txt the name that code page 437 reads as vorlage-\u00fc.txt."""
+        data = path.read_bytes()
+        self.assertEqual(data.count(b"vorlage-_.txt"), 2)
+        path.write_bytes(data.replace(b"vorlage-_.txt", b"vorlage-\x81.txt"))
+        return path
+
+    def test_unflagged_name_is_code_page_437(self):
+        archive = self.store_code_page_437_name(self.archive([("vorlage-_.txt", b"alpha")]))
+        self.assertEqual(self.success(archive, "--entries")["names"],
+                         [{"name": "vorlage-\u00fc.txt", "size": 5}])
+
+    def test_unicode_path_checksum_covers_the_stored_bytes_of_a_code_page_437_name(self):
+        archive = self.store_code_page_437_name(self.unicode_path_archive(
+            "vorlage-_.txt", "vorlage-\u0171.txt".encode("utf-8"), zlib.crc32(b"vorlage-\x81.txt")))
+        self.assertEqual(self.success(archive, "--entries")["names"],
+                         [{"name": "vorlage-\u0171.txt", "size": 5}])
+
+    def test_backslash_in_a_unicode_path_name_follows_the_creator(self):
+        for creator, name in ((0, "a/\u00fc.txt"), (10, "a/\u00fc.txt"), (3, "a\\\u00fc.txt")):
+            with self.subTest(creator=creator):
+                archive = self.unicode_path_archive(
+                    "a_.txt", "a\\\u00fc.txt".encode("utf-8"), file=f"path-{creator}.zip", creator=creator)
+                self.assertEqual(self.success(archive, "--entries")["names"], [{"name": name, "size": 5}])
 
     def test_undecodable_archive_names_are_read_failures(self):
         self.failure(self.unicode_path_archive("x.txt", b"\xff\xff"), 4, "not-an-archive")
@@ -283,12 +340,28 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(data.count(b"alpha"), 1)
         damaged.write_bytes(data.replace(b"alpha", b"alphb"))
         self.failure(damaged, 4, "damaged")
+        compressed = self.archive([("x", b"alpha")], name="bzip2.zip", compression=zipfile.ZIP_BZIP2)
+        data = compressed.read_bytes()
+        self.assertEqual(data.count(b"BZh"), 1)
+        compressed.write_bytes(data.replace(b"BZh", b"\xff\xff\xff"))
+        self.failure(compressed, 4, "damaged")
+        shortened = self.archive([("x", b"alpha")], name="shortened.zip")
+        shortened.write_bytes(shortened.read_bytes()[10:])
+        self.failure(shortened, 4, "damaged")
+        for change in (1, -1):
+            resized = self.archive([("x", b"alpha")], name=f"resized{change}.zip")
+            self.rewrite_header_field(resized, 22, 24, lambda size: size + change)
+            self.failure(resized, 4, "damaged")
         encrypted = self.archive([("x", b"alpha")], name="encrypted.zip")
         self.rewrite_header_field(encrypted, 6, 8, lambda flags: flags | 0x1)
         self.failure(encrypted, 4, "encrypted")
         unsupported = self.archive([("x", b"alpha")], name="unsupported.zip")
         self.rewrite_header_field(unsupported, 8, 10, lambda method: 9)
-        self.failure(unsupported, 4, "unreadable")
+        message = self.failure(unsupported, 4, "unreadable")
+        self.assertIn(b"does not support", message)
+        # The archive is neither damaged nor encrypted, so neither may be the remedy.
+        self.assertNotIn(b"undamaged", message)
+        self.assertNotIn(b"unencrypted", message)
 
     def test_special_and_unlistable_folder_entries_have_no_identity(self):
         special = SimpleNamespace(
@@ -371,6 +444,16 @@ class IdentityTests(unittest.TestCase):
             status = SimpleNamespace(st_mode=mode, st_reparse_tag=tag)
             self.assertEqual(HELPER["is_link_status"](status), expected)
 
+    def test_stale_directory_listing_metadata_does_not_make_a_stable_file_unstable(self):
+        folder = self.folder([("x", b"current content")])
+        listed = SimpleNamespace(st_mode=stat.S_IFREG | 0o644, st_reparse_tag=0, st_size=3, st_mtime_ns=1)
+        entry = SimpleNamespace(name="x", path=str(folder / "x"), stat=lambda follow_symlinks: listed,
+                                is_dir=lambda follow_symlinks: False, is_file=lambda follow_symlinks: True)
+        expected = HELPER["compute"]([MemoryEntry("x", b"current content")], False)["identity"]
+        with patch("os.scandir", side_effect=lambda directory: nullcontext([entry])):
+            output = HELPER["identify"](str(folder), "", False)
+        self.assertEqual((output["identity"], output["bytes"]), (expected, 15))
+
     def test_folder_snapshot_changes_are_rejected(self):
         folder = self.folder([("x", b"before")])
         compute = HELPER["compute"]
@@ -399,6 +482,27 @@ class IdentityTests(unittest.TestCase):
                 HELPER["identify"](str(archive), "", False)
         self.assertEqual((caught.exception.status, caught.exception.reason), (4, "unstable"))
 
+    def test_change_that_makes_reading_fail_is_unstable(self):
+        compute = HELPER["compute"]
+        archive = self.archive([("x", b"alpha" * 100000)])
+        folder = self.folder([("x", b"alpha")])
+
+        def identify_after(path, change):
+            def mutate(entries, list_names):
+                change()
+                return compute(entries, list_names)
+
+            with patch.dict(HELPER["identify"].__globals__, compute=mutate):
+                with self.assertRaises(HELPER["Failure"]) as caught:
+                    HELPER["identify"](str(path), "", False)
+            self.assertEqual((caught.exception.status, caught.exception.reason), (4, "unstable"))
+            return caught.exception.detail
+
+        identify_after(archive, lambda: archive.write_bytes(bytes(300000)))
+        self.assertEqual(identify_after(folder, lambda: (folder / "x").write_bytes(b"other content")),
+                         "x changed while it was read")
+        identify_after(folder, (folder / "x").unlink)
+
     def test_file_edited_in_place_while_it_is_read_is_unstable(self):
         folder = self.folder([("x", b"before")])
         [entry] = HELPER["walk_folder"](str(folder))
@@ -412,20 +516,35 @@ class IdentityTests(unittest.TestCase):
 
     def test_file_that_cannot_be_opened_is_a_read_failure(self):
         folder = self.folder([("x", b"alpha")])
-        output, errors = (io.TextIOWrapper(io.BytesIO(), encoding="utf-8") for _ in range(2))
 
         def refuse(*arguments):
             raise PermissionError(13, "Permission denied")
 
-        with patch.dict(HELPER["main"].__globals__, open=refuse):
-            with redirect_stdout(output), redirect_stderr(errors):
-                status = HELPER["main"]([str(folder)])
-        for stream in (output, errors):
-            stream.flush()
-            stream.seek(0)
-        result = json.loads(output.read())
-        self.assertEqual((status, result["identity"], result["reason"]), (4, None, "unreadable"))
-        self.assertIn("Try:", errors.read())
+        self.main_failure(folder, open=refuse)
+
+    def test_archive_the_system_fails_to_read_is_a_read_failure(self):
+        archive = self.archive([("x", b"alpha")])
+        content = archive.read_bytes()
+        directory = content.index(b"PK\x01\x02")
+        # The file itself stays readable, as when another program held it only for a moment.
+        for part, start, end in (("entry", 0, 10), ("directory", directory, directory + 10),
+                                 ("end record", len(content) - 5, len(content))):
+            with self.subTest(part=part):
+                message = self.main_failure(
+                    archive, open=lambda *arguments: FailingStream(content, start, end))
+                self.assertIn("permission", message)
+
+    def test_archive_needing_a_missing_module_is_unsupported_rather_than_damaged(self):
+        archive = self.archive([("x", b"alpha")], compression=zipfile.ZIP_BZIP2)
+        with patch.object(zipfile, "bz2", None):
+            message = self.main_failure(archive)
+        self.assertIn("does not support", message)
+
+    def test_unforeseen_runtime_error_is_a_read_failure(self):
+        def exhaust(*arguments):
+            raise RecursionError("maximum recursion depth exceeded")
+
+        self.main_failure(self.folder([]), identify=exhaust)
 
 
 if __name__ == "__main__":

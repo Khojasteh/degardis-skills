@@ -76,8 +76,12 @@ def unreadable(reason, detail, expected, attempt):
     return Failure(EXIT_UNREADABLE, reason, detail, expected, attempt)
 
 
+def composed(name):
+    return unicodedata.normalize("NFC", name)
+
+
 def canonical_name(components):
-    joined = unicodedata.normalize("NFC", "/".join(components))
+    joined = composed("/".join(components))
     for part in joined.split("/"):
         if part in ("", ".", ".."):
             raise unavailable(
@@ -158,11 +162,33 @@ def is_link(entry):
     return is_link_status(entry.stat(follow_symlinks=False))
 
 
+def shared_root(root):
+    return unavailable(
+        "duplicate-name",
+        f"two directories share the canonical name {composed(root)!r}",
+        "a --root that names one directory",
+        "report the identity as unavailable; do not choose between the directories",
+    )
+
+
+def stored_component(directory, component, root):
+    """The name a directory stores for a --root component, which it can hold in another Unicode form."""
+    wanted = composed(component)
+    try:
+        with os.scandir(directory) as listing:
+            held = [item.name for item in listing if composed(item.name) == wanted and item.is_dir()]
+    except OSError:
+        return component
+    if len(held) > 1:
+        raise shared_root(root)
+    return held[0] if held else component
+
+
 def folder_root(path, root):
     top = os.path.abspath(path)
     base = top
     for component in root.split("/") if root else []:
-        base = os.path.join(base, component)
+        base = os.path.join(base, stored_component(base, component, root))
         try:
             status = os.stat(base, follow_symlinks=False)
         except (FileNotFoundError, NotADirectoryError):
@@ -270,15 +296,20 @@ def zip_name(info):
 
 def zip_entries(archive, root):
     found = []
-    prefix = root + "/" if root else ""
-    matched = False
+    wanted = composed(root)
+    depth = root.count("/") + 1
+    matched = None
     for info in archive.infolist():
         name = zip_name(info)
-        if prefix:
-            if not name.startswith(prefix):
+        if root:
+            components = name.split("/")
+            top = "/".join(components[:depth])
+            if len(components) <= depth or composed(top) != wanted:
                 continue
-            matched = True
-            name = name[len(prefix):]
+            if matched not in (None, top):
+                raise shared_root(root)
+            matched = top
+            name = "/".join(components[depth:])
             if not name:
                 continue
         if name.endswith("/") and info.file_size == 0:
@@ -298,7 +329,7 @@ def zip_entries(archive, root):
                 "obtain an unencrypted archive",
             )
         found.append(ZipEntry(name.split("/"), archive, info))
-    if prefix and not matched:
+    if root and matched is None:
         raise unreadable(
             "root-not-found",
             f"no entry lies under {root}/ in the archive",

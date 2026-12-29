@@ -33,10 +33,10 @@ handoffs:
   - When completed interactions are supplied as evidence and their attribution to the source has neither an unfinished evaluation responsible for it nor an evaluation outcome on this route
 - task: revise
   applicability:
-  - When the review admits a finding the requester asked to fix, changing its supplied Degardis source is authorized and permitted by the host, and no unfinished revision or revision outcome on this route covers the finding
+  - When the review admits a finding, the requester asked to fix it or it lies in what this route wrote or changed, changing that source is authorized and permitted by the host, and no work on this route that is unfinished or was completed after the finding is responsible for correcting it
 - task: plan
   applicability:
-  - When the review admits a finding the requester asked to fix, host instructions prohibit changing its supplied Degardis source, and no unfinished plan or planning outcome on this route covers the finding
+  - When the review admits a finding the requester asked to fix, the host does not permit changing its supplied Degardis source, and no unfinished plan or planning outcome on this route covers the finding
 ---
 
 A review judges authored Degardis source, so it needs that source. A built bundle or an installed skill shows what reaches the agent but not the constructs behind it, so a review of it would guess at what was authored, omitted, or decided. A skill authored another way has no Degardis constructs to judge.

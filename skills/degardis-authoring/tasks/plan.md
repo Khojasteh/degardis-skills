@@ -2,7 +2,7 @@
 title: Plan Degardis source work
 cues:
 - the requester asks for a plan for Degardis source work
-- the requester asks for a new or changed Degardis source and host instructions prohibit writing it
+- the requester asks for a new or changed Degardis source and the host does not permit writing it
 - the requester asks for a new or changed Degardis source and does not authorize writing it
 goal: An implementable, staged plan for the declared change whose target holds under all four skill judgments where the change reaches, with this task itself changing no source or artifact, and making every unsettled decision and unsupported premise visible.
 knowledge:
@@ -31,7 +31,7 @@ guides:
 handoffs:
 - task: review
   applicability:
-  - When the defect behind a requested repair has neither an unfinished review responsible for identifying it nor an identifying review outcome on this route
+  - When the defect to repair is established neither by evidence in hand nor by interactions still to be evaluated, and no unfinished review or review outcome on this route covers it
 - task: evaluate
   applicability:
   - When completed interactions are supplied as evidence and their attribution to the source has neither an unfinished evaluation responsible for it nor an evaluation outcome on this route

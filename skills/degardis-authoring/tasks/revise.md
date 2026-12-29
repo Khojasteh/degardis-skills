@@ -29,16 +29,16 @@ guides:
 handoffs:
 - task: review
   applicability:
-  - When the defect behind a requested repair has neither an unfinished review responsible for identifying it nor an identifying review outcome on this route
+  - When the defect to repair is established neither by evidence in hand nor by interactions still to be evaluated, and no unfinished review or review outcome on this route covers it
   - When this revision has closed findings a review admitted and its exact final state has neither an unfinished review responsible for it nor a review outcome on this route
 - task: evaluate
   applicability:
   - When the defect's evidence is completed interactions whose attribution to the source has neither an unfinished evaluation responsible for it nor an evaluation outcome on this route
-  - When a repaired defect was established by evaluation and its exact final state has neither an unfinished evaluation responsible for re-evaluating it nor a re-evaluation outcome on this route
+  - When a repaired defect was established by evaluation and its exact final state has neither an unfinished evaluation responsible for re-evaluating it nor a re-evaluation outcome on this route, and authority and host capability permit that evaluation
   - When a required runtime-only acceptance question has neither an unfinished evaluation responsible for it nor an evaluation outcome against the revision's exact final state on this route, and authority and host capability permit that evaluation
 - task: plan
   applicability:
-  - When host instructions prohibit changing the source and no unfinished plan or planning outcome on this route covers the change
+  - When the host does not permit changing the source and no unfinished plan or planning outcome on this route covers the change
 ---
 
 Frame the change before editing: what the request authorizes, which behavior is meant to change, the obligations the change brings in or affects, and what already owns them. A request asks for its behavior delivered correctly and completely, so it covers what that behavior needs wherever it reaches: what a widened outcome needs, and each edit elsewhere without which another construct would no longer agree with it. Where the requested change or an edit it needs would also alter how a case the request does not decide behaves, as an addition can or an edit to a statement other cases share, that part waits for the requester to accept it.

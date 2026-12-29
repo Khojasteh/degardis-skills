@@ -21,10 +21,10 @@ handoffs:
   - When the question needs no observed behavior, only a judgment of supplied Degardis source as written, and has neither an unfinished review responsible for it nor a review outcome on this route
 - task: revise
   applicability:
-  - When the evidence establishes a defect in supplied Degardis source, the requester asked to fix it, changing the source is authorized and permitted by the host, and no unfinished revision or revision outcome on this route covers the defect
+  - When the evidence establishes a defect in Degardis source, the requester asked to fix it or it lies in what this route wrote or changed, changing that source is authorized and permitted by the host, and no work on this route that is unfinished or was completed after that evidence is responsible for correcting it
 - task: plan
   applicability:
-  - When the evidence establishes a defect in supplied Degardis source, the requester asked to fix it, host instructions prohibit changing the source, and no unfinished plan or planning outcome on this route covers the defect
+  - When the evidence establishes a defect in supplied Degardis source, the requester asked to fix it, the host does not permit changing the source, and no unfinished plan or planning outcome on this route covers the defect
 ---
 
 For a supplied Degardis source, the evaluated artifact is the bundle the effective compiler builds from the exact source, so establish that it builds before accepting or launching behavioral evidence. A source that cannot be built establishes no artifact whose behavior could be attributed to it, so report the structural blocker and make no behavioral correctness claim. Any other supplied skill, whether a Degardis bundle or a skill authored another way, is a built artifact evaluated under its own identity; do not reconstruct or validate source that was not supplied.

@@ -29,7 +29,7 @@ Choose a unit's kind from what its reader must do with it; the effective manual 
 
 **Guide.** Use a guide for detail deliberately loaded as a separate page from one or more task or facet owners. Its applicability may identify the situational conditions under which baseline detail applies; those conditions do not by themselves make the behavior optional specialization. A guide reachable only from a facet inherits the facet's informational boundary and cannot own workflow. After guide is the candidate, use [[guide:guide-design]] to write it and decide where it is referenced.
 
-**Script or asset.** An operation the child agent must perform identically on every run, or content it must reproduce exactly, may be better shipped as a file than written as prose; [[guide:shipped-files]] decides.
+**Script or asset.** An operation the child agent must perform identically on every run, or content it must reproduce exactly or only search, may be better shipped as a file than written as prose; [[guide:shipped-files]] decides.
 
 **Local branch.** Keep reasoning local when it belongs only to an already-open page and has no independently reusable owner. A local branch stays inside that page's established domain; it does not create specialization, and it never stands in for a guide's applicability.
 

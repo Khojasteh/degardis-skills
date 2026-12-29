@@ -16,7 +16,7 @@ Treat agreements among constructs as their own surface, kept in re-readable work
 - guide and principle applicability against every run that needs the body, on every path that references the page, and against naming a task or route;
 - facet index boundaries against domain evidence, overlap composition, and the removal, addition, and compensating-prose tests in [[guide:facet-design]];
 - each title against the body it identifies, names and headings against [[guide:names-and-headings]], prose references against [[guide:wording-and-references]], and each guide against [[guide:guide-design]];
-- selected principles against the child skill's work, and their placement, applicability, and any local principle's content against [[guide:principle-design]];
+- selected principles against the child skill's work, and their applicability, the places where prose links them, and any local principle's content against [[guide:principle-design]];
 - generated page sizes against the effective compiler's budgets; and
 - every other dependency between constructs that the effective format exposes.
 

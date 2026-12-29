@@ -11,14 +11,20 @@ import json
 import ntpath
 import os
 import stat
+import struct
 import sys
 import unicodedata
 import zipfile
+import zlib
 
 DOMAIN = b"degardis-artifact-identity-v1\x00"
 PREFIX = "degardis-artifact-v1:sha256:"
 MAX_LENGTH = 2**64 - 1
 CHUNK = 1 << 20
+# ZIP "version made by" hosts whose file names cannot contain a backslash:
+# MS-DOS (FAT), Windows NTFS and VFAT.
+BACKSLASH_SEPARATES = (0, 10, 14)
+UNICODE_PATH = 0x7075
 
 EXIT_OK = 0
 EXIT_USAGE = 2
@@ -244,12 +250,30 @@ def folder_marks(entries):
     return sorted(("/".join(e.components), e.mark) for e in entries)
 
 
+def unicode_path(info):
+    """The name in an entry's Unicode Path extra field, if its checksum matches the stored name."""
+    stored = info.orig_filename.encode("utf-8" if info.flag_bits & 0x800 else "cp437")
+    extra = info.extra
+    while len(extra) >= 4:
+        kind, size = struct.unpack("<HH", extra[:4])
+        data, extra = extra[4:4 + size], extra[4 + size:]
+        if (kind == UNICODE_PATH and len(data) > 5 and data[0] == 1
+                and int.from_bytes(data[1:5], "little") == zlib.crc32(stored)):
+            return data[5:].decode("utf-8")
+    return None
+
+
+def zip_name(info):
+    name = unicode_path(info) or info.orig_filename
+    return name.replace("\\", "/") if info.create_system in BACKSLASH_SEPARATES else name
+
+
 def zip_entries(archive, root):
     found = []
     prefix = root + "/" if root else ""
     matched = False
     for info in archive.infolist():
-        name = info.orig_filename
+        name = zip_name(info)
         if prefix:
             if not name.startswith(prefix):
                 continue
@@ -354,7 +378,7 @@ def identify_zip(path, root, list_names):
     try:
         with zipfile.ZipFile(path) as archive:
             result = compute(zip_entries(archive, root), list_names)
-    except zipfile.BadZipFile as error:
+    except (zipfile.BadZipFile, UnicodeDecodeError) as error:
         raise unreadable(
             "not-an-archive",
             f"{path} is not a readable ZIP archive: {error}",

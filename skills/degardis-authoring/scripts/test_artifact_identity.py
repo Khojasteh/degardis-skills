@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import runpy
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import zipfile
+import zlib
 
 
 SCRIPT = Path(__file__).resolve().with_name("artifact-identity.py")
@@ -77,6 +79,7 @@ class IdentityTests(unittest.TestCase):
         with zipfile.ZipFile(path, "w", compression=compression) as archive:
             for entry, content in contents:
                 info = zipfile.ZipInfo(entry, date_time=timestamp)
+                info.filename = entry
                 info.create_system = creator
                 info.external_attr = (stat.S_IFREG | 0o644) << 16
                 archive.writestr(info, content, compress_type=compression)
@@ -185,6 +188,52 @@ class IdentityTests(unittest.TestCase):
             for root in ("top/nested", "top/nested/"):
                 with self.subTest(store=path.name, root=root):
                     self.assertEqual(self.success(path, "--root", root)["identity"], UNICODE)
+
+    def test_backslashes_separate_names_in_archives_made_on_windows(self):
+        contents = [("SKILL.md", b"root"), ("references/tasks/a.md", b"task")]
+        expected = self.success(self.folder(contents))["identity"]
+        native = [(name.replace("/", "\\"), data) for name, data in contents]
+        native.append(("references\\", b""))
+        for creator in (0, 10, 14):
+            with self.subTest(creator=creator):
+                flat = self.archive(native, name=f"flat-{creator}.zip", creator=creator)
+                self.assertEqual(self.success(flat)["identity"], expected)
+                nested = self.archive([("top\\" + name, data) for name, data in native],
+                                      name=f"nested-{creator}.zip", creator=creator)
+                self.assertEqual(self.success(nested, "--root", "top")["identity"], expected)
+
+    def test_backslash_is_part_of_the_name_in_archives_made_elsewhere(self):
+        output = self.success(self.archive([("a\\b", b"x")], creator=3), "--entries")
+        self.assertEqual(output["names"], [{"name": "a\\b", "size": 1}])
+
+    def unicode_path_archive(self, stored, name, checksum=None, file="unicode-path.zip"):
+        path = self.base / file
+        checksum = zlib.crc32(stored.encode("ascii")) if checksum is None else checksum
+        field = b"\x01" + struct.pack("<L", checksum) + name
+        with zipfile.ZipFile(path, "w") as archive:
+            info = zipfile.ZipInfo(stored)
+            info.extra = struct.pack("<HH", 0x5455, 1) + b"\0" + struct.pack("<HH", 0x7075, len(field)) + field
+            archive.writestr(info, b"alpha")
+        return path
+
+    def test_unicode_path_field_names_an_entry_while_its_checksum_matches(self):
+        expected = self.success(self.folder([("vorlage-\u00fc.txt", b"alpha")]))["identity"]
+        current = self.unicode_path_archive("vorlage-_.txt", "vorlage-\u00fc.txt".encode("utf-8"))
+        self.assertEqual(self.success(current)["identity"], expected)
+        stale = self.unicode_path_archive("vorlage-_.txt", b"old-name.txt", 1, "stale.zip")
+        self.assertEqual(self.success(stale, "--entries")["names"],
+                         [{"name": "vorlage-_.txt", "size": 5}])
+        empty = zipfile.ZipInfo("x")
+        empty.extra = struct.pack("<HHBL", 0x7075, 5, 1, zlib.crc32(b"x"))
+        self.assertIsNone(HELPER["unicode_path"](empty))
+
+    def test_undecodable_archive_names_are_read_failures(self):
+        self.failure(self.unicode_path_archive("x.txt", b"\xff\xff"), 4, "not-an-archive")
+        flagged = self.archive([("caf\u00e9.txt", b"alpha")], name="flagged.zip")
+        data = flagged.read_bytes()
+        self.assertEqual(data.count(b"caf\xc3\xa9"), 2)
+        flagged.write_bytes(data.replace(b"caf\xc3\xa9", b"caf\xff\xff"))
+        self.failure(flagged, 4, "not-an-archive")
 
     def test_native_and_traversal_roots_are_usage_errors_for_both_stores(self):
         roots = ("/", "/outside", "../outside", "top/../outside", "top//nested", "./top",

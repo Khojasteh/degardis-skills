@@ -2,8 +2,6 @@
 title: Review a Degardis source
 cues:
 - the requester asks for an assessment of a supplied Degardis source as written
-- the requester asks which version a Degardis source should carry
-- the requester asks what a Degardis compiler result establishes about a supplied source
 goal: An evidence-grounded assessment of the declared surface, with this task itself changing neither supplied source nor artifacts, and making every unsupported conclusion visible.
 knowledge:
 - working-accounts

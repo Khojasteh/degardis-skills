@@ -14,7 +14,7 @@ Explain the least demanding evidence that settles the question. Supplied interac
 
 Explain why fresh instances are planned around every question that needs one rather than one per question: an instance settles each question whose decisions it puts in front of the evaluator. A setup may depart from ordinary use to save cost, as a smaller task or tighter limit brings a condition within reach sooner, while the evaluator still meets each decision under test and makes it itself; one that makes a decision for it, as a session where nobody can answer settles whether it asks, leaves that question for another instance.
 
-Keep compiler integrity distinct from behavioral evidence. The strictest closing check reports warnings as findings; an unresolved warning bars that integrity claim unless explicitly accepted beside it, while pages still composed can be examined. One successful behavioral run establishes that run, not general correctness, and comparisons credit a source change only with other configuration fixed.
+Keep compiler integrity distinct from behavioral evidence. One successful behavioral run establishes that run, not general correctness, and comparisons credit a source change only with other configuration fixed.
 
 ## Attribution
 

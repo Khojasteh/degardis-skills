@@ -1,4 +1,5 @@
-from contextlib import nullcontext
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -189,6 +190,27 @@ class IdentityTests(unittest.TestCase):
                 with self.subTest(store=path.name, root=root):
                     self.assertEqual(self.success(path, "--root", root)["identity"], UNICODE)
 
+    def test_selected_root_matches_either_unicode_form(self):
+        composed, decomposed = "caf\u00e9/top", "cafe\u0301/top"
+        for number, (held, given) in enumerate(((decomposed, composed), (composed, decomposed))):
+            contents = [(held + "/" + name, content) for name, content in CONTENTS]
+            for path in (self.folder(contents, f"folder-{number}"),
+                         self.archive(contents, f"artifact-{number}.zip")):
+                with self.subTest(store=path.name):
+                    self.assertEqual(self.success(path, "--root", given)["identity"], UNICODE)
+
+    def test_root_shared_by_two_directories_is_unavailable(self):
+        names = ("caf\u00e9", "cafe\u0301")
+        archive = self.archive([(name + "/" + str(number), b"x") for number, name in enumerate(names)])
+        for given in names:
+            self.failure(archive, 3, "duplicate-name", "--root", given)
+        # Some file systems cannot hold both names, so the folder's listing is simulated.
+        listing = [SimpleNamespace(name=name, is_dir=lambda: True) for name in names]
+        with patch("os.scandir", return_value=nullcontext(listing)):
+            with self.assertRaises(HELPER["Failure"]) as caught:
+                HELPER["folder_root"](str(self.base), names[0])
+        self.assertEqual((caught.exception.status, caught.exception.reason), (3, "duplicate-name"))
+
     def test_backslashes_separate_names_in_archives_made_on_windows(self):
         contents = [("SKILL.md", b"root"), ("references/tasks/a.md", b"task")]
         expected = self.success(self.folder(contents))["identity"]
@@ -362,6 +384,48 @@ class IdentityTests(unittest.TestCase):
             with self.assertRaises(HELPER["Failure"]) as caught:
                 HELPER["identify"](str(folder), "", False)
         self.assertEqual(caught.exception.reason, "unstable")
+
+    def test_archive_changed_while_it_is_read_is_unstable(self):
+        archive = self.archive([("x", b"alpha")])
+        compute = HELPER["compute"]
+
+        def mutate(entries, list_names):
+            result = compute(entries, list_names)
+            os.utime(archive, (1234567890, 1234567890))
+            return result
+
+        with patch.dict(HELPER["identify"].__globals__, compute=mutate):
+            with self.assertRaises(HELPER["Failure"]) as caught:
+                HELPER["identify"](str(archive), "", False)
+        self.assertEqual((caught.exception.status, caught.exception.reason), (4, "unstable"))
+
+    def test_file_edited_in_place_while_it_is_read_is_unstable(self):
+        folder = self.folder([("x", b"before")])
+        [entry] = HELPER["walk_folder"](str(folder))
+        reading = entry.read()
+        self.assertEqual(next(reading), b"before")
+        (folder / "x").write_bytes(b"edited")
+        os.utime(folder / "x", (1234567890, 1234567890))
+        with self.assertRaises(HELPER["Failure"]) as caught:
+            next(reading)
+        self.assertEqual((caught.exception.status, caught.exception.reason), (4, "unstable"))
+
+    def test_file_that_cannot_be_opened_is_a_read_failure(self):
+        folder = self.folder([("x", b"alpha")])
+        output, errors = (io.TextIOWrapper(io.BytesIO(), encoding="utf-8") for _ in range(2))
+
+        def refuse(*arguments):
+            raise PermissionError(13, "Permission denied")
+
+        with patch.dict(HELPER["main"].__globals__, open=refuse):
+            with redirect_stdout(output), redirect_stderr(errors):
+                status = HELPER["main"]([str(folder)])
+        for stream in (output, errors):
+            stream.flush()
+            stream.seek(0)
+        result = json.loads(output.read())
+        self.assertEqual((status, result["identity"], result["reason"]), (4, None, "unreadable"))
+        self.assertIn("Try:", errors.read())
 
 
 if __name__ == "__main__":

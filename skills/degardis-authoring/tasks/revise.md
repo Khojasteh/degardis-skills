@@ -23,8 +23,6 @@ guides:
 - obligation-ledger
 - construct-agreements
 - behavioral-preservation
-- names-and-headings
-- wording-and-references
 - restructuring-on-evidence
 - version-selection
 - supplied-artifact

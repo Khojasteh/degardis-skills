@@ -26,8 +26,6 @@ guides:
 - construct-agreements
 - path-rehearsal
 - behavioral-preservation
-- names-and-headings
-- wording-and-references
 - restructuring-on-evidence
 - supplied-artifact
 handoffs:

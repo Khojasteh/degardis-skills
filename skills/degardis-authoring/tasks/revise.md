@@ -41,7 +41,7 @@ handoffs:
   - When the host does not permit changing the source and no unfinished plan or planning outcome on this route covers the change
 ---
 
-Frame the change before editing: what the request authorizes, which behavior is meant to change, the obligations the change brings in or affects, and what already owns them. A request asks for its behavior delivered correctly and completely, so it covers what that behavior needs wherever it reaches: what a widened outcome needs, and each edit elsewhere without which another construct would no longer agree with it. Where the requested change or an edit it needs would also alter how a case the request does not decide behaves, as an addition can or an edit to a statement other cases share, that part waits for the requester to accept it.
+Frame the change before editing: what the request authorizes, which behavior is meant to change, the obligations the change brings in or affects, and what already owns them. A request asks for its behavior delivered correctly and completely, so it covers what that behavior needs wherever it reaches: what a widened outcome needs, and each edit elsewhere without which another construct would no longer agree with it. Where the change or an edit it needs would also alter a case governed by a different decision, as an addition or an edit to a shared statement can, that part waits for the requester to accept it.
 
 Before the first edit, establish the [[guide:behavioral-preservation]] account with inspectable evidence for each affected starting contribution. When it applies, read [[guide:whole-construct-rewrite]] before the change edits maintained source.
 

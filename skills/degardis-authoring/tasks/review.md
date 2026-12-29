@@ -24,8 +24,6 @@ knowledge:
 guides:
 - effective-compiler
 - behavioral-preservation
-- names-and-headings
-- wording-and-references
 - restructuring-on-evidence
 - version-selection
 - supplied-artifact

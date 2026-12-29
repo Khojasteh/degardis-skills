@@ -21,8 +21,6 @@ knowledge:
 guides:
 - effective-compiler
 - path-rehearsal
-- names-and-headings
-- wording-and-references
 - version-selection
 - supplied-artifact
 handoffs:

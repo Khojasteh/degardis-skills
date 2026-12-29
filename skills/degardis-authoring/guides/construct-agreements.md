@@ -26,4 +26,4 @@ For every guide or principle with applicability, check both sides of reach: when
 
 A title and body disagree when the title promises a decision the body does not provide.
 
-Give every agreement a held, ruled-out, or unreachable disposition.
+Give every agreement a held, broken, ruled-out, or unreachable disposition. Repair a broken one and check it again in source this work is writing or a change it is designing; in a source it only assesses as written, a broken one closes as recorded evidence, and its repair belongs to the work that changes that source.

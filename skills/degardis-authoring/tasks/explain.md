@@ -7,6 +7,7 @@ cues:
 - the requester asks which version a Degardis source should carry
 - the requester asks what a Degardis compiler result establishes about a supplied source
 - the requester asks how to obtain or interpret evidence of a skill's behavior
+- the requester asks how rounds of review and repair of a Degardis source work
 goal: Answer the question about Degardis authoring at the requested depth from the effective compiler, the applicable authoring guidance, and any source supplied with it, leaving that source unchanged and reporting what these do not establish as unestablished rather than supplying it from memory or neighboring practice.
 knowledge:
 - evidence-bounds
@@ -17,6 +18,7 @@ guides:
 - effective-compiler
 - authoring-decision-explanations
 - behavioral-evaluation-explanations
+- review-repair-rounds
 - version-selection
 - supplied-artifact
 ---

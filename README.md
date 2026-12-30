@@ -6,9 +6,9 @@ Give your AI agent a clearer way to work. These reusable skills are written in a
 
 | Skill | Version | Category | Download | What it helps with |
 | --- | --- | --- | --- | --- |
-| [Degardis Authoring](skills/degardis-authoring/) | `2.8.0` | Authoring | [degardis-authoring.zip](../../releases/latest/download/degardis-authoring.zip) | Guides an agent to author, review, plan, and package Degardis skills, explain their design, and describe or test any skill with evidence suited to each question. |
+| [Degardis Authoring](skills/degardis-authoring/) | `2.8.0` | Skill authoring | [degardis-authoring.zip](../../releases/latest/download/degardis-authoring.zip) | Guides an agent to author, review, plan, and package Degardis skills, explain their design, and describe or test any skill with evidence suited to each question. |
 | [Coder](skills/coder/) | `2.1.0` | Software development | [coder.zip](../../releases/latest/download/coder.zip) | Guides an agent through investigation, design, planning, implementation, review, documentation, verification, measurement, and version control, in a project or for standalone code such as a pasted function, a script, or a query. |
-| [Researcher](skills/researcher/) | `1.0.0` | Research | [researcher.zip](../../releases/latest/download/researcher.zip) | Guides an agent through scientific research in any field: finding what is known, planning studies and proposals, analyzing data, carrying out new research, checking or reviewing research, writing manuscripts, and answering reviewers. |
+| [Researcher](skills/researcher/) | `1.0.0` | Scientific research | [researcher.zip](../../releases/latest/download/researcher.zip) | Guides an agent through scientific research in any field: finding what is known, planning studies and proposals, analyzing data, carrying out new research, checking or reviewing research, writing manuscripts, and answering reviewers. |
 
 Open a skill's name to see where it fits, where its limits are, and what a useful request looks like.
 

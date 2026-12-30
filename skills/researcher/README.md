@@ -1,6 +1,6 @@
 # Researcher
 
-**Status:** not released yet ([how to get it](#get-researcher)) · **License:** [MIT](../../LICENSE)
+**Version:** `1.0.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
 
 Get help from your AI agent with scientific research, from the first question to the reply to reviewers.
 
@@ -265,9 +265,7 @@ Some work needs more information:
 
 ## Get Researcher
 
-Researcher has no release yet, so there is no ZIP to download. You can [build it from source][building-guide] with `researcher` as the skill name. The skill is still changing, so your copy may not match this page exactly.
-
-A skill is a set of instructions your agent may act on. Before you install any third-party skill, check its instructions and executable files, and make sure you trust where it came from.
+Download the latest packaged [Researcher skill][packaged-skill] as a ZIP. A skill is a set of instructions your agent may act on. Before you install any third-party skill, check its instructions and executable files, and make sure you trust where it came from.
 
 Then follow the [installation guide][installation-guide] to put it where your agent can use it.
 
@@ -281,5 +279,5 @@ More help:
 [notes-2019]: https://doi.org/10.1007/s10648-019-09468-2
 [notes-2021]: https://doi.org/10.1177/0956797620965541
 [notes-2024]: https://doi.org/10.1007/s10648-024-09914-w
-[building-guide]: ../../docs/building-from-source.md
+[packaged-skill]: ../../../../releases/latest/download/researcher.zip
 [installation-guide]: ../../docs/installation.md
